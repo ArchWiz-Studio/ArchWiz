@@ -25,12 +25,12 @@
   <!-- Editorial Stone Loading Screen (Graphite-inspired rapid architectural sequence + expand-to-hero) -->
   <div id="page-loader" role="status" aria-live="polite" aria-label="Loading ArchWiz studio">
     <div class="loader-frame">
-      <img src="./images/exterior_pavilion.jpg" alt="" class="loader-slide is-active">
-      <img src="./images/customize_day.jpg" alt="" class="loader-slide">
-      <img src="./images/exterior_courtyard.jpg" alt="" class="loader-slide">
-      <img src="./images/interior_atrium.jpg" alt="" class="loader-slide">
-      <img src="./images/customize_sunset.jpg" alt="" class="loader-slide">
-      <img src="./hero.png" alt="" class="loader-slide">
+      <img src="./images/loader/slide_1.jpg" alt="" class="loader-slide is-active">
+      <img src="./images/loader/slide_2.jpg" alt="" class="loader-slide">
+      <img src="./images/loader/slide_3.jpg" alt="" class="loader-slide">
+      <img src="./images/loader/slide_4.jpg" alt="" class="loader-slide">
+      <img src="./images/loader/slide_5.jpg" alt="" class="loader-slide">
+      <img src="./hero.webp" alt="" class="loader-slide">
     </div>
   </div>
 
@@ -101,7 +101,7 @@
       <section id="home" class="relative min-h-[100dvh] md:h-[100dvh] md:min-h-[620px] flex items-stretch overflow-hidden border-b border-light-outline-variant pt-14 bg-dark-surface">
         <!-- Background Architectural Render -->
         <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
-          <img src="./hero.png" alt="Modern cantilevered limestone and glass villa beside a reflecting pool" class="w-full h-full object-cover object-center hero-bg-animate">
+          <img id="hero-bg-image" src="./hero.webp" fetchpriority="high" decoding="async" alt="Modern cantilevered limestone and glass villa beside a reflecting pool" class="w-full h-full object-cover object-center hero-bg-animate">
           <!-- Directional Shadow Slate scrims for crisp light text legibility while keeping the hero render vivid -->
           <div class="hero-scrim absolute inset-0" style="background: linear-gradient(90deg, rgba(17,19,18,0.90) 0%, rgba(17,19,18,0.68) 34%, rgba(17,19,18,0.14) 62%, rgba(17,19,18,0) 100%);"></div>
           <div class="hero-scrim absolute inset-x-0 top-0 h-24" style="background: linear-gradient(180deg, rgba(17,19,18,0.62) 0%, rgba(17,19,18,0) 100%);"></div>
@@ -193,7 +193,7 @@
           </blockquote>
 
           <div id="signature-block" class="group flex flex-col items-center gap-gutter-xs cursor-default" title="Shyam — Principal Visualization Artist">
-            <img src="./images/sign.png" alt="Shyam handwritten signature" class="signature-text" style="height: 96px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/sign.png" data-seq-order="1" decoding="async" alt="Shyam handwritten signature" class="signature-text" style="height: 96px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
             <span class="signature-role font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">
               Principal Visualization Artist
             </span>
@@ -210,7 +210,7 @@
             <!-- Pillar 1: Exterior -->
             <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
               <div class="service-bg absolute inset-0 z-0 pointer-events-none">
-                <img src="./images/exterior_pavilion.jpg" alt="Exterior architectural visualization preview" class="w-full h-full object-cover">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/exterior_pavilion.jpg" data-seq-order="2" decoding="async" alt="Exterior architectural visualization preview" class="w-full h-full object-cover">
                 <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
               </div>
               <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
@@ -228,7 +228,7 @@
             <!-- Pillar 2: Interior -->
             <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
               <div class="service-bg absolute inset-0 z-0 pointer-events-none">
-                <img src="./images/customize_day.jpg" alt="Interior architectural visualization preview" class="w-full h-full object-cover">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/customize_day.jpg" data-seq-order="2" decoding="async" alt="Interior architectural visualization preview" class="w-full h-full object-cover">
                 <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
               </div>
               <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
@@ -246,7 +246,7 @@
             <!-- Pillar 3: Makeover (Same vertical height as Exterior & Interior) -->
             <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
               <div class="service-bg absolute inset-0 z-0 pointer-events-none">
-                <img src="./images/exterior_courtyard.jpg" alt="Architectural makeover visualization preview" class="w-full h-full object-cover">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/exterior_courtyard.jpg" data-seq-order="2" decoding="async" alt="Architectural makeover visualization preview" class="w-full h-full object-cover">
                 <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
               </div>
               <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
@@ -264,7 +264,7 @@
             <!-- Pillar 4: Plan (Same vertical height as Exterior & Interior) -->
             <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 overflow-hidden">
               <div class="service-bg absolute inset-0 z-0 pointer-events-none">
-                <img src="./images/interior_atrium.jpg" alt="3D architectural plan visualization preview" class="w-full h-full object-cover">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/interior_atrium.jpg" data-seq-order="2" decoding="async" alt="3D architectural plan visualization preview" class="w-full h-full object-cover">
                 <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
               </div>
               <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
@@ -290,8 +290,8 @@
         <section id="projects" class="border-b border-light-outline-variant" aria-label="Selected Architectural Projects Showcase">
           <div id="projects-track">
             <!-- Project 1 -->
-            <article class="projects-panel" data-lightbox-trigger data-image="./hero.png" data-title="Cliffside Residence" data-category="Exterior" data-location="Big Sur, California" data-year="2025" data-notes="Cantilevered board-formed concrete volumes anchored into coastal granite, rendered at golden hour with Pacific mist.">
-              <img src="./hero.png" alt="Cliffside Residence exterior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+            <article class="projects-panel" data-lightbox-trigger data-image="./hero.webp" data-title="Cliffside Residence" data-category="Exterior" data-location="Big Sur, California" data-year="2025" data-notes="Cantilevered board-formed concrete volumes anchored into coastal granite, rendered at golden hour with Pacific mist.">
+              <img src="./hero.webp" decoding="async" alt="Cliffside Residence exterior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
               <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.52) 0%, rgba(17,19,18,0.28) 34%, rgba(17,19,18,0.12) 64%, rgba(17,19,18,0.62) 100%);"></div>
               <div class="projects-hairline-band px-gutter-lg md:px-page-margin">
                 <div class="projects-hairline"></div>
@@ -313,7 +313,7 @@
 
             <!-- Project 2 -->
             <article class="projects-panel" data-lightbox-trigger data-image="./images/interior_atrium.jpg" data-title="Timber Atrium Villa" data-category="Interior" data-location="Zurich, Switzerland" data-year="2026" data-notes="Double-height larch timber atrium with clerestory daylighting, travertine plinths, and quiet afternoon shadow play.">
-              <img src="./images/interior_atrium.jpg" alt="Timber Atrium Villa interior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/interior_atrium.jpg" data-seq-order="3" decoding="async" alt="Timber Atrium Villa interior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
               <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.52) 0%, rgba(17,19,18,0.28) 34%, rgba(17,19,18,0.12) 64%, rgba(17,19,18,0.62) 100%);"></div>
               <div class="projects-hairline-band px-gutter-lg md:px-page-margin">
                 <div class="projects-hairline"></div>
@@ -335,7 +335,7 @@
 
             <!-- Project 3 -->
             <article class="projects-panel" data-lightbox-trigger data-image="./images/exterior_pavilion.jpg" data-title="Limestone Pavilion" data-category="Exterior" data-location="Kyoto, Japan" data-year="2025" data-notes="Honed limestone colonnade and reflecting water court framed by mature maples in soft overcast twilight.">
-              <img src="./images/exterior_pavilion.jpg" alt="Limestone Pavilion exterior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/exterior_pavilion.jpg" data-seq-order="3" decoding="async" alt="Limestone Pavilion exterior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
               <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.52) 0%, rgba(17,19,18,0.28) 34%, rgba(17,19,18,0.12) 64%, rgba(17,19,18,0.62) 100%);"></div>
               <div class="projects-hairline-band px-gutter-lg md:px-page-margin">
                 <div class="projects-hairline"></div>
@@ -518,7 +518,7 @@
       <section id="customize" class="relative min-h-[100dvh] flex flex-col overflow-hidden border-b border-light-outline-variant bg-dark-surface">
         <!-- Full-bleed Interior Scene + Ambient Wall Tint -->
         <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
-          <img id="customize-image" src="./images/customize_day.jpg" alt="Customizable modern minimalist living room interior" class="w-full h-full object-cover object-center transition-opacity duration-surface-enter ease-surface-enter">
+          <img id="customize-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="./images/customize_day.jpg" data-seq-order="4" decoding="async" alt="Customizable modern minimalist living room interior" class="w-full h-full object-cover object-center transition-opacity duration-surface-enter ease-surface-enter">
           <div id="customize-tint" class="absolute inset-0 pointer-events-none transition-colors duration-surface-enter ease-surface-enter" style="mix-blend-mode: multiply; background-color: transparent;"></div>
           <!-- Directional Shadow Slate scrims for light heading legibility over the full-bleed interior -->
           <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.88) 0%, rgba(17,19,18,0.46) 28%, rgba(17,19,18,0) 56%);"></div>

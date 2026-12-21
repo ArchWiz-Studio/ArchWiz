@@ -20,11 +20,7 @@
       customizeStatus.textContent = `${custState.lightLabel} · ${custState.paintLabel} · ${custState.furnLabel}`;
     };
 
-    const dayImageSrc = customizeImg.src;
-    ['./images/customize_sunset.jpg', './images/customize_night.jpg'].forEach((src) => {
-      const preload = new Image();
-      preload.src = src;
-    });
+    const dayImageSrc = customizeImg.getAttribute('data-src') || customizeImg.getAttribute('src') || './images/customize_day.jpg';
 
     const swapCustomizeImage = (src) => {
       if (customizeImg.getAttribute('data-active-src') === src) return;

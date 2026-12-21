@@ -43,10 +43,50 @@
     }, 820);
   };
 
+  const loadImageUrl = (url) => new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve();
+    img.onerror = () => resolve();
+    img.src = url;
+  });
+
+  const loadAssetsSequentially = async () => {
+    const seqImgs = Array.from(document.querySelectorAll('img[data-src]'));
+    seqImgs.sort((a, b) => Number(a.getAttribute('data-seq-order') || 99) - Number(b.getAttribute('data-seq-order') || 99));
+
+    const groups = new Map();
+    seqImgs.forEach((img) => {
+      const order = Number(img.getAttribute('data-seq-order') || 99);
+      if (!groups.has(order)) groups.set(order, []);
+      groups.get(order).push(img);
+    });
+
+    const sortedOrders = Array.from(groups.keys()).sort((a, b) => a - b);
+    for (const order of sortedOrders) {
+      const batch = groups.get(order);
+      await Promise.all(batch.map((el) => new Promise((resolve) => {
+        const targetSrc = el.getAttribute('data-src');
+        if (!targetSrc) {
+          resolve();
+          return;
+        }
+        el.onload = () => resolve();
+        el.onerror = () => resolve();
+        el.src = targetSrc;
+        el.removeAttribute('data-src');
+      })));
+    }
+
+    // Sequentially preload Customize lighting variants last
+    await loadImageUrl('./images/customize_sunset.jpg');
+    await loadImageUrl('./images/customize_night.jpg');
+  };
+
   const startHeroEntrance = () => {
     requestAnimationFrame(() => {
       document.body.classList.remove('hero-pending');
     });
+    loadAssetsSequentially();
     if (prefersReducedMotion) {
       if (window.ArchiVis && window.ArchiVis.unlockInitialScroll) window.ArchiVis.unlockInitialScroll();
       return;
@@ -83,8 +123,10 @@
   };
 
   const pageLoader = document.getElementById('page-loader');
+  const heroBgImg = document.getElementById('hero-bg-image');
   if (pageLoader) {
     const loaderSlides = Array.from(pageLoader.querySelectorAll('.loader-slide'));
+    const loopCount = Math.max(1, loaderSlides.length - 1); // Loop low-res slides only, excluding final hero slide
     let dismissed = false;
 
     if (prefersReducedMotion || loaderSlides.length <= 1) {
@@ -92,48 +134,68 @@
       startHeroEntrance();
     } else {
       let slideIdx = 0;
+      let stepsCompleted = 0;
       const stepMs = 175;
-      let cycleFinished = false;
+      let minCycleDone = false;
+      let heroLoaded = Boolean(heroBgImg && heroBgImg.complete && heroBgImg.naturalWidth > 0);
       let pageLoaded = document.readyState === 'complete';
 
-      const runExpandDismiss = () => {
-        if (dismissed || !cycleFinished || !pageLoaded) return;
+      const tryDismissToHero = () => {
+        if (dismissed || !minCycleDone || !heroLoaded || !pageLoaded) return;
         dismissed = true;
-        // 1. Enlarge last image seamlessly to fill hero viewport with zero black gradient
-        pageLoader.classList.add('is-expanding');
-        // 2. Once expanded full-bleed, hand off seamlessly to #home and trigger scrim + menu + typography + green sphere
+        clearInterval(cycleTimer);
+
+        // Switch from looping low-res slides to the final hero slide, then expand full-bleed
+        const heroSlideIdx = loaderSlides.length - 1;
+        loaderSlides.forEach((s, i) => s.classList.toggle('is-active', i === heroSlideIdx));
         setTimeout(() => {
-          pageLoader.classList.add('hidden');
-          startHeroEntrance();
-        }, 780);
+          pageLoader.classList.add('is-expanding');
+          setTimeout(() => {
+            pageLoader.classList.add('hidden');
+            startHeroEntrance();
+          }, 780);
+        }, 120);
       };
 
       const cycleTimer = setInterval(() => {
-        slideIdx += 1;
-        if (slideIdx >= loaderSlides.length - 1) {
-          slideIdx = loaderSlides.length - 1;
-          loaderSlides.forEach((s, i) => s.classList.toggle('is-active', i === slideIdx));
-          clearInterval(cycleTimer);
-          cycleFinished = true;
-          setTimeout(runExpandDismiss, 140);
+        stepsCompleted += 1;
+        if (stepsCompleted >= loopCount) {
+          minCycleDone = true;
+        }
+        if (minCycleDone && heroLoaded && pageLoaded) {
+          tryDismissToHero();
           return;
         }
+        // Loop continuously over low-res slides (0 .. loopCount - 1), excluding hero slide
+        slideIdx = (slideIdx + 1) % loopCount;
         loaderSlides.forEach((s, i) => s.classList.toggle('is-active', i === slideIdx));
       }, stepMs);
+
+      if (heroBgImg && !heroLoaded) {
+        heroBgImg.addEventListener('load', () => {
+          heroLoaded = true;
+          tryDismissToHero();
+        }, { once: true });
+        heroBgImg.addEventListener('error', () => {
+          heroLoaded = true;
+          tryDismissToHero();
+        }, { once: true });
+      }
 
       if (!pageLoaded) {
         window.addEventListener('load', () => {
           pageLoaded = true;
-          runExpandDismiss();
+          tryDismissToHero();
         }, { once: true });
-        setTimeout(() => {
-          pageLoaded = true;
-          cycleFinished = true;
-          clearInterval(cycleTimer);
-          loaderSlides.forEach((s, i) => s.classList.toggle('is-active', i === loaderSlides.length - 1));
-          runExpandDismiss();
-        }, 3200);
       }
+
+      // Safety ceiling so a stalled network never locks the preloader indefinitely
+      setTimeout(() => {
+        heroLoaded = true;
+        pageLoaded = true;
+        minCycleDone = true;
+        tryDismissToHero();
+      }, 6000);
     }
   } else {
     startHeroEntrance();
