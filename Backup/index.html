@@ -1,0 +1,1758 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCHI-VIS — Architectural Visualization Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script id="tailwind-config" data-stitch-original-src="cb428cb9fafc5627===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A6BFAB',
+        'light-primary': '#111312',
+        'light-on-primary': '#F2EFE9',
+        'light-secondary': '#A6BFAB',
+        'light-on-secondary': '#111312',
+        'light-surface': '#F2EFE9',
+        'light-on-surface': '#111312',
+        'light-surface-container-low': '#EAE6DF',
+        'light-surface-container': '#E2DDD4',
+        'light-surface-container-high': '#D6D0C5',
+        'light-on-surface-variant': '#4A4D4B',
+        'light-outline': '#8C8982',
+        'light-outline-variant': '#D6D0C5',
+        'dark-primary': '#F2EFE9',
+        'dark-on-primary': '#111312',
+        'dark-secondary': '#A6BFAB',
+        'dark-on-secondary': '#111312',
+        'dark-surface': '#111312',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-container': '#1C1F1E',
+        'dark-on-surface-variant': '#B8B5AE',
+        'dark-outline': '#5E615E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '250ms',
+        'surface-enter': '700ms',
+        'surface-exit': '350ms',
+        'media-zoom': '900ms',
+        'line-draw': '800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'media-zoom': '0ms',
+        'line-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'media-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'line-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* Deliberate slow-motion choreography (transform & opacity only) */
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-reveal] {
+      opacity: 1;
+      transform: translateY(0);
+      will-change: opacity, transform;
+    }
+    [data-reveal].animate-in {
+      animation: fadeRise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    [data-line-draw] {
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    [data-line-draw].is-visible {
+      transform: scaleY(1);
+    }
+
+    @keyframes heroKenBurns {
+      0% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .hero-bg-animate {
+      animation: heroKenBurns 3400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes signatureReveal {
+      from { clip-path: inset(0 100% 0 0); opacity: 0; }
+      to { clip-path: inset(0 0% 0 0); opacity: 1; }
+    }
+
+    @keyframes signatureStroke {
+      from { stroke-dashoffset: 240; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .quote-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(2px);
+      transition:
+        opacity 420ms ease,
+        transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 420ms ease;
+      transition-delay: calc(var(--w-idx, 0) * 38ms);
+      will-change: opacity, transform, filter;
+    }
+
+    #quote.quote-writing .quote-word {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .signature-text {
+      font-family: 'Alex Brush', cursive !important;
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    #quote:not(.quote-writing) .signature-text {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+    }
+
+    #quote.quote-writing .signature-text,
+    .signature-animate .signature-text {
+      animation: signatureReveal 1000ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both;
+    }
+
+    .signature-animate .signature-text {
+      animation-delay: 0ms;
+    }
+
+    .signature-line {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+    }
+
+    #quote.quote-writing .signature-line {
+      animation: signatureStroke 850ms cubic-bezier(0.22, 1, 0.36, 1) 1450ms both;
+    }
+
+    .signature-animate .signature-line {
+      animation: signatureStroke 850ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+    }
+
+    .signature-role {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 500ms ease 1750ms, transform 500ms ease 1750ms;
+    }
+
+    #quote.quote-writing .signature-role {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .vertical-pillar-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
+
+      .services-accordion {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 0;
+        width: 100%;
+        min-height: 100dvh;
+        transition: grid-template-columns 1000ms cubic-bezier(0.32, 0.08, 0.24, 1);
+      }
+
+      .service-pillar {
+        min-width: 0;
+      }
+
+      .service-pillar:not(:last-child) {
+        border-right: 1px solid #8C8982;
+      }
+
+      .services-accordion.allow-hover:has(.service-pillar:nth-of-type(1):hover) {
+        grid-template-columns: 3.35fr 0.55fr 0.55fr 0.55fr;
+      }
+
+      .services-accordion.allow-hover:has(.service-pillar:nth-of-type(2):hover) {
+        grid-template-columns: 0.55fr 3.35fr 0.55fr 0.55fr;
+      }
+
+      .services-accordion.allow-hover:has(.service-pillar:nth-of-type(3):hover) {
+        grid-template-columns: 0.55fr 0.55fr 3.35fr 0.55fr;
+      }
+
+      .services-accordion.allow-hover:has(.service-pillar:nth-of-type(4):hover) {
+        grid-template-columns: 0.55fr 0.55fr 0.55fr 3.35fr;
+      }
+    }
+
+    .service-bg {
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 900ms cubic-bezier(0.32, 0.08, 0.24, 1), transform 1100ms cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+
+    .services-accordion.allow-hover .service-pillar:hover .service-bg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .service-meta {
+      transition: opacity 550ms cubic-bezier(0.32, 0.08, 0.24, 1), color 450ms ease;
+    }
+
+    .services-accordion.allow-hover .service-pillar:hover .service-meta span,
+    .services-accordion.allow-hover .service-pillar:hover h3 {
+      color: #F2EFE9;
+    }
+
+    @media (min-width: 768px) {
+      .service-hover-copy {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 320px;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 450ms cubic-bezier(0.32, 0.08, 0.24, 1) 0ms, transform 550ms cubic-bezier(0.32, 0.08, 0.24, 1) 0ms;
+      }
+      .vertical-pillar-text {
+        margin-left: auto;
+      }
+      .services-accordion.allow-hover .service-pillar:hover .service-hover-copy {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 220ms;
+      }
+    }
+
+    .customize-options {
+      display: grid;
+      grid-template-columns: 0fr;
+      opacity: 0;
+      transition: grid-template-columns 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .customize-pill:hover .customize-options,
+    .customize-pill:focus-within .customize-options {
+      grid-template-columns: 1fr;
+      opacity: 1;
+    }
+
+    /* Architectural Building Construction Loader */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #111312;
+      transition: opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #page-loader.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #page-loader.hidden {
+      display: none !important;
+    }
+    #page-loader > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    #page-loader .loader-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17,19,18,0.42) 0%, rgba(17,19,18,0.62) 100%);
+    }
+    #page-loader .loader-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+      text-align: center;
+      color: #F2EFE9;
+    }
+    #page-loader .loader-svg {
+      width: 112px;
+      height: 112px;
+      color: #F2EFE9;
+    }
+    #page-loader .loader-track {
+      width: 160px;
+      height: 2px;
+      background-color: rgba(242,239,233,0.25);
+      overflow: hidden;
+      border-radius: 9999px;
+    }
+    #page-loader .loader-progress-bar {
+      width: 100%;
+      height: 100%;
+      background-color: #A6BFAB;
+    }
+    @keyframes buildRise {
+      0%, 10% { opacity: 0; transform: translateY(10px) scaleY(0.85); }
+      25%, 85% { opacity: 1; transform: translateY(0) scaleY(1); }
+      100% { opacity: 0; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes craneSwing {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+    @keyframes craneDrop {
+      0%, 20% { transform: translateY(-8px); opacity: 0.4; }
+      55%, 80% { transform: translateY(4px); opacity: 1; }
+      100% { transform: translateY(-8px); opacity: 0.4; }
+    }
+    @keyframes loaderBar {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .build-floor-1 { transform-box: fill-box; transform-origin: bottom; animation: buildRise 2200ms cubic-bezier(0.22, 1, 0.36, 1) 0ms infinite; }
+    .build-floor-2 { transform-box: fill-box; transform-origin: bottom; animation: buildRise 2200ms cubic-bezier(0.22, 1, 0.36, 1) 240ms infinite; }
+    .build-floor-3 { transform-box: fill-box; transform-origin: bottom; animation: buildRise 2200ms cubic-bezier(0.22, 1, 0.36, 1) 480ms infinite; }
+    .build-floor-4 { transform-box: fill-box; transform-origin: bottom; animation: buildRise 2200ms cubic-bezier(0.22, 1, 0.36, 1) 720ms infinite; }
+    .crane-trolley { animation: craneSwing 2200ms ease-in-out infinite; }
+    .crane-load { animation: craneDrop 2200ms ease-in-out infinite; }
+    .loader-progress-bar { transform-origin: left; animation: loaderBar 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Post-loader Hero & Navbar Entrance Choreography */
+    header {
+      transition: opacity 1150ms cubic-bezier(0.16, 1, 0.3, 1) 150ms, transform 1150ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
+    }
+    body.hero-pending header {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+    body.hero-pending .hero-bg-animate {
+      animation: none;
+      transform: scale(1.08);
+    }
+    [data-hero-enter] {
+      transition: opacity 1250ms cubic-bezier(0.16, 1, 0.3, 1), transform 1250ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    body.hero-pending [data-hero-enter] {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    [data-hero-delay="1"] { transition-delay: 150ms; }
+    [data-hero-delay="2"] { transition-delay: 320ms; }
+    [data-hero-delay="3"] { transition-delay: 490ms; }
+    [data-hero-delay="4"] { transition-delay: 660ms; }
+    [data-hero-delay="5"] { transition-delay: 780ms; }
+    [data-hero-delay="6"] { transition-delay: 940ms; }
+    [data-hero-delay="7"] { transition-delay: 1100ms; }
+
+    /* Layered Quote -> Services Curtain & Stepped Vertical Pillar Rise */
+    body {
+      overflow-x: clip !important;
+    }
+    .quote-services-layer-stack {
+      position: relative;
+    }
+    #base-layer {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    #services {
+      position: relative;
+      z-index: 20;
+      background: transparent;
+      min-height: 100dvh;
+      transition: background-color 0ms linear 0ms;
+    }
+    #services.services-revealed {
+      background-color: #EAE6DF;
+      transition: background-color 0ms linear 1800ms;
+    }
+    #services .service-pillar {
+      opacity: 0;
+      transform: translateY(100vh);
+      transition:
+        opacity 650ms cubic-bezier(0.19, 1, 0.22, 1),
+        transform 1050ms cubic-bezier(0.19, 1, 0.22, 1);
+      will-change: opacity, transform;
+    }
+    /* Reverse retract stagger when scrolling back up */
+    #services:not(.services-revealed) .service-pillar:nth-of-type(4) { transition-delay: 0ms; }
+    #services:not(.services-revealed) .service-pillar:nth-of-type(3) { transition-delay: 120ms; }
+    #services:not(.services-revealed) .service-pillar:nth-of-type(2) { transition-delay: 240ms; }
+    #services:not(.services-revealed) .service-pillar:nth-of-type(1) { transition-delay: 360ms; }
+
+    #services.services-revealed .service-pillar {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 700ms cubic-bezier(0.19, 1, 0.22, 1),
+        transform 1200ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    #services.services-revealed .service-pillar:nth-of-type(1) { transition-delay: 0ms; }
+    #services.services-revealed .service-pillar:nth-of-type(2) { transition-delay: 200ms; }
+    #services.services-revealed .service-pillar:nth-of-type(3) { transition-delay: 400ms; }
+    #services.services-revealed .service-pillar:nth-of-type(4) { transition-delay: 600ms; }
+
+    /* Projects Sticky 100dvh Horizontal Scroll Track */
+    #projects {
+      height: 100dvh;
+    }
+    #projects-track {
+      width: max-content;
+      will-change: transform;
+    }
+    .project-card {
+      flex-shrink: 0;
+      width: 290px;
+      height: 360px;
+    }
+    @media (min-width: 640px) {
+      .project-card {
+        width: 340px;
+        height: 400px;
+      }
+    }
+    @media (min-width: 768px) {
+      .project-card {
+        width: 360px;
+        height: 430px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal], [data-line-draw], [data-hero-enter], header, .hero-bg-animate, .service-pillar, #services .service-pillar, .service-bg, .service-meta, .services-header, .customize-options, .signature-animate .signature-text, .signature-animate .signature-line, .quote-word, .signature-role, #quote .signature-text, #quote .signature-line, .build-floor-1, .build-floor-2, .build-floor-3, .build-floor-4, .crane-trolley, .crane-load, .loader-progress-bar {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        clip-path: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="hero-pending bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-light-on-secondary overflow-x-hidden">
+
+  <!-- Hero Image Loading Screen with Building-Under-Construction Icon -->
+  <div id="page-loader" role="status" aria-live="polite" aria-label="Loading ARCHI-VIS studio" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-dark-surface transition-opacity duration-700 ease-surface-enter">
+    <img src="./hero.png" alt="">
+    <div class="loader-scrim"></div>
+
+    <div class="loader-content">
+      <!-- Animated Building Construction SVG -->
+      <svg class="loader-svg drop-shadow-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Ground Slab -->
+        <line x1="14" y1="104" x2="106" y2="104" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Tower Crane -->
+        <line x1="88" y1="104" x2="88" y2="20" stroke="#A6BFAB" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="34" y1="24" x2="100" y2="24" stroke="#A6BFAB" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="88" y1="16" x2="66" y2="24" stroke="#A6BFAB" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="88" y1="16" x2="98" y2="24" stroke="#A6BFAB" stroke-width="1.5" stroke-linecap="round" />
+        <g class="crane-trolley">
+          <rect x="48" y="22" width="8" height="4" fill="#A6BFAB" />
+          <g class="crane-load">
+            <line x1="52" y1="26" x2="52" y2="38" stroke="#A6BFAB" stroke-width="1.5" />
+            <rect x="42" y="38" width="20" height="4" rx="0.5" fill="#A6BFAB" />
+          </g>
+        </g>
+
+        <!-- Building Floors Rising Sequentially -->
+        <g class="build-floor-1">
+          <rect x="26" y="86" width="48" height="18" stroke="currentColor" stroke-width="2" fill="rgba(242,239,233,0.16)" />
+          <line x1="38" y1="86" x2="38" y2="104" stroke="currentColor" stroke-width="1.5" />
+          <line x1="62" y1="86" x2="62" y2="104" stroke="currentColor" stroke-width="1.5" />
+        </g>
+        <g class="build-floor-2">
+          <rect x="26" y="68" width="48" height="18" stroke="currentColor" stroke-width="2" fill="rgba(242,239,233,0.18)" />
+          <line x1="38" y1="68" x2="38" y2="86" stroke="currentColor" stroke-width="1.5" />
+          <line x1="62" y1="68" x2="62" y2="86" stroke="currentColor" stroke-width="1.5" />
+        </g>
+        <g class="build-floor-3">
+          <rect x="30" y="50" width="44" height="18" stroke="currentColor" stroke-width="2" fill="rgba(242,239,233,0.22)" />
+          <line x1="44" y1="50" x2="44" y2="68" stroke="currentColor" stroke-width="1.5" />
+          <line x1="60" y1="50" x2="60" y2="68" stroke="currentColor" stroke-width="1.5" />
+        </g>
+        <g class="build-floor-4">
+          <rect x="34" y="34" width="36" height="16" stroke="currentColor" stroke-width="2" fill="rgba(166,191,171,0.28)" />
+        </g>
+      </svg>
+
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span class="font-headline text-title-lg tracking-widest uppercase text-dark-on-surface">ARCHI-VIS</span>
+        <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">Constructing Space</span>
+      </div>
+
+      <div class="loader-track">
+        <div class="loader-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (transparent floating, fixed, no box) -->
+    <header class="fixed top-0 left-0 right-0 z-40">
+      <div class="w-full px-gutter-lg h-14 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand Logo & Wordmark -->
+        <a href="#home" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+          <div class="w-7 h-7 bg-light-primary rounded-sm overflow-hidden flex items-center justify-center p-1 transition-transform duration-state-change ease-state-change group-hover:scale-105">
+            <img src="./logo.webp" alt="ARCHI-VIS logo" class="w-full h-full object-contain">
+          </div>
+          <span id="brand-wordmark" class="font-headline text-title-md tracking-wider uppercase text-dark-on-surface transition-colors duration-state-change" data-design-text-token="title-md">ARCHI-VIS</span>
+        </a>
+
+        <!-- Right: 5 Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="#home" data-nav-link="home" class="nav-link px-gutter-sm py-1 bg-dark-primary text-dark-on-primary border border-dark-primary rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="#services" data-nav-link="services" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Services</span>
+          </a>
+          <a href="#projects" data-nav-link="projects" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="#customize" data-nav-link="customize" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Customize</span>
+          </a>
+          <a href="#contact" data-nav-link="contact" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 border border-dark-outline rounded-sm text-dark-on-surface hover:border-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile Navigation">
+          <a href="#home" class="py-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface">Home</a>
+          <a href="#services" class="py-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Services</a>
+          <a href="#projects" class="py-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Projects</a>
+          <a href="#customize" class="py-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Customize</a>
+          <a href="#contact" class="py-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Unified Base Layer (Hero + Quote) + Rising Services Layer -->
+      <div class="quote-services-layer-stack">
+      <div id="base-layer">
+
+      <!-- Section 1: Hero & Studio Metrics (Full-bleed architectural visualization image) -->
+      <section id="home" class="relative min-h-[100dvh] md:h-[100dvh] md:min-h-[620px] flex items-stretch overflow-hidden border-b border-light-outline-variant pt-14 bg-dark-surface">
+        <!-- Background Architectural Render -->
+        <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+          <img src="./hero.png" alt="Modern cantilevered limestone and glass villa beside a reflecting pool" class="w-full h-full object-cover object-center hero-bg-animate">
+          <!-- Directional Shadow Slate scrims for crisp light text legibility while keeping the hero render vivid -->
+          <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(17,19,18,0.90) 0%, rgba(17,19,18,0.68) 34%, rgba(17,19,18,0.14) 62%, rgba(17,19,18,0) 100%);"></div>
+          <div class="absolute inset-x-0 top-0 h-24" style="background: linear-gradient(180deg, rgba(17,19,18,0.62) 0%, rgba(17,19,18,0) 100%);"></div>
+          <div class="absolute inset-x-0 bottom-0 h-56" style="background: linear-gradient(0deg, rgba(17,19,18,0.94) 0%, rgba(17,19,18,0.78) 55%, rgba(17,19,18,0) 100%);"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-xl lg:py-section flex flex-col justify-between gap-gutter-xl">
+          <!-- Left Column: Headline, Subheading (no bg), 3-line Intro -->
+          <div class="max-w-lg pt-gutter-sm md:pt-gutter-md">
+            <h1 data-hero-enter data-hero-delay="1" class="font-display text-[56px] leading-[1.02] md:text-[128px] md:leading-[0.96] text-dark-on-surface tracking-tight mb-gutter-sm" data-design-text-token="display-xl">
+              ArchWiz
+            </h1>
+
+            <p data-hero-enter data-hero-delay="2" class="font-title text-title-lg text-dark-on-surface tracking-wide mb-gutter-md" data-design-text-token="title-lg">
+              Visualization Studio
+            </p>
+
+            <p data-hero-enter data-hero-delay="3" class="font-body text-body-sm md:text-[14px] md:leading-[22px] text-dark-on-surface-variant max-w-md text-pretty" data-design-text-token="body-sm">
+              We translate architectural blueprints into light-accurate 3D imagery. Every material, shadow, and reflection is crafted so clients can step inside unbuilt spaces with clarity and conviction.
+            </p>
+
+            <div data-hero-enter data-hero-delay="4" class="mt-gutter-lg flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-dark-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-lg">Start a Project</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Row: 3 Boxless Studio Metric Blocks -->
+          <div class="w-full flex justify-end">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl w-full lg:w-auto">
+              <div data-hero-enter data-hero-delay="5" class="min-w-[160px]">
+                <h2 data-count-target="140" data-count-suffix="+" data-count-delay="850" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">140+</h2>
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Works Delivered</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Residential &amp; commercial</p>
+              </div>
+
+              <div data-hero-enter data-hero-delay="6" class="min-w-[160px]">
+                <h2 data-count-target="38" data-count-suffix="" data-count-delay="1020" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">38</h2>
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Global Clients</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Architects &amp; developers</p>
+              </div>
+
+              <div data-hero-enter data-hero-delay="7" class="min-w-[160px]">
+                <h2 data-count-target="8" data-count-suffix=" YRS" data-count-delay="1190" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">8 YRS</h2>
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Studio Craft</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Precision 3D visualization</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1.5: Editorial Quote & Animated Handwritten Signature -->
+      <section id="quote" class="py-section lg:py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-4xl mx-auto px-gutter-lg md:px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <blockquote id="quote-text" class="font-title text-title-lg md:text-headline-md text-light-on-surface text-balance leading-relaxed max-w-3xl" data-design-text-token="headline-md">
+            “Light is the first material of every space we build—before a single stone is laid, we let you feel the quiet of the room.”
+          </blockquote>
+
+          <div id="signature-block" class="group flex flex-col items-center gap-gutter-xs cursor-default" title="Shyam — Principal Visualization Artist">
+            <span class="signature-text font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface leading-none px-gutter-md" data-design-text-token="headline-lg">
+              Shyam
+            </span>
+            <svg class="w-44 h-4 text-accent overflow-visible" viewBox="0 0 220 16" fill="none" aria-hidden="true">
+              <path class="signature-line" d="M6 11 C 55 3, 145 2, 214 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <span class="signature-role font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">
+              Principal Visualization Artist
+            </span>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- Section 2: Services (4 Equal-Height Full-Window Stripes) -->
+      <section id="services" class="border-b border-light-outline-variant overflow-hidden">
+        <div class="w-full">
+          <div class="services-accordion relative grid grid-cols-1 md:grid-cols-4">
+
+            <!-- Pillar 1: Exterior -->
+            <a href="#exterior" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/exterior_pavilion.jpg" alt="Exterior architectural visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">Daylight &amp; Dusk</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Photorealistic facades, landscape integration, and natural daylighting for residential and commercial architecture.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  EXTERIOR
+                </h3>
+              </div>
+            </a>
+
+            <!-- Pillar 2: Interior -->
+            <a href="#interior" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/customize_day.jpg" alt="Interior architectural visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">Atmosphere</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Tactile stone, warm timber, bespoke furnishings, and quiet afternoon shadow play across living volumes.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  INTERIOR
+                </h3>
+              </div>
+            </a>
+
+            <!-- Pillar 3: Makeover (Same vertical height as Exterior & Interior) -->
+            <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/exterior_courtyard.jpg" alt="Architectural makeover visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">Renovation</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Before-and-after architectural transformations visualizing facade upgrades, extensions, and material renewals.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  MAKEOVER
+                </h3>
+              </div>
+            </a>
+
+            <!-- Pillar 4: Plan (Same vertical height as Exterior & Interior) -->
+            <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/interior_atrium.jpg" alt="3D architectural plan visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">3D Floorplans</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Axonometric 3D floorplans and spatial cutaways engineered for immediate layout and circulation clarity.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  PLAN
+                </h3>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- Section 3: Exterior (Full-bleed hero image background) -->
+      <section id="exterior" class="relative min-h-[540px] flex items-center overflow-hidden border-b border-light-outline-variant py-section lg:py-section-lg bg-dark-surface">
+        <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+          <img src="./hero.png" alt="Modern architectural exterior visualization" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(17,19,18,0.93) 0%, rgba(17,19,18,0.84) 44%, rgba(17,19,18,0.22) 72%, rgba(17,19,18,0) 100%);"></div>
+        </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="max-w-lg flex flex-col items-start gap-gutter-lg" data-reveal data-delay="80">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface tracking-tight" data-design-text-token="display-lg">
+              EXTERIOR
+            </h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Exterior visualizations balancing structural massing, natural topography, and golden-hour light for residential and commercial architecture.
+            </p>
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-dark-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-lg">Request Exterior Quote</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Interior (Full-bleed hero image background) -->
+      <section id="interior" class="relative min-h-[540px] flex items-center overflow-hidden border-b border-light-outline-variant py-section lg:py-section-lg bg-dark-surface">
+        <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+          <img src="./hero.png" alt="Modern architectural interior visualization" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(17,19,18,0.93) 0%, rgba(17,19,18,0.84) 44%, rgba(17,19,18,0.22) 72%, rgba(17,19,18,0) 100%);"></div>
+        </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="max-w-lg flex flex-col items-start gap-gutter-lg" data-reveal data-delay="80">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface tracking-tight" data-design-text-token="display-lg">
+              INTERIOR
+            </h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Interior visualization studies focused on tactile stone, warm timber, and quiet afternoon shadow play across living volumes.
+            </p>
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-dark-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-lg">Request Interior Quote</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4.5: Projects (Full-Window Sticky Horizontal Scroll Showcase — 8 Projects) -->
+      <div id="projects-runway" class="relative">
+        <section id="projects" class="sticky top-0 flex flex-col justify-center overflow-hidden bg-light-surface border-b border-light-outline-variant pt-14 pb-gutter-lg">
+          <div class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin mb-gutter-lg text-center" data-reveal data-delay="80">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface tracking-tight mb-gutter-xs" data-design-text-token="display-lg">
+              PROJECTS
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose mx-auto" data-design-text-token="body-md">
+              Selected residential and cultural commissions visualized from schematic massing to final materiality.
+            </p>
+          </div>
+
+          <div class="w-full overflow-hidden">
+            <div id="projects-track" class="flex items-center gap-gutter-xl pl-gutter-lg md:pl-page-margin pr-gutter-lg md:pr-page-margin">
+              <!-- Project Card 1 -->
+              <button type="button" data-lightbox-trigger data-image="./hero.png" data-title="Cliffside Residence" data-category="Exterior" data-location="Big Sur, California" data-year="2025" data-notes="Cantilevered board-formed concrete volumes anchored into coastal granite, rendered at golden hour with Pacific mist." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./hero.png" alt="Cliffside Residence exterior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">01 · Exterior · 2025</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Cliffside Residence</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Big Sur, California</p>
+                </div>
+              </button>
+
+              <!-- Project Card 2 -->
+              <button type="button" data-lightbox-trigger data-image="./images/interior_atrium.jpg" data-title="Timber Atrium Villa" data-category="Interior" data-location="Zurich, Switzerland" data-year="2026" data-notes="Double-height larch timber atrium with clerestory daylighting, travertine plinths, and quiet afternoon shadow play." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./images/interior_atrium.jpg" alt="Timber Atrium Villa interior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">02 · Interior · 2026</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Timber Atrium Villa</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Zurich, Switzerland</p>
+                </div>
+              </button>
+
+              <!-- Project Card 3 -->
+              <button type="button" data-lightbox-trigger data-image="./images/exterior_pavilion.jpg" data-title="Limestone Pavilion" data-category="Exterior" data-location="Kyoto, Japan" data-year="2025" data-notes="Honed limestone colonnade and reflecting water court framed by mature maples in soft overcast twilight." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./images/exterior_pavilion.jpg" alt="Limestone Pavilion exterior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">03 · Exterior · 2025</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Limestone Pavilion</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Kyoto, Japan</p>
+                </div>
+              </button>
+
+              <!-- Project Card 4 -->
+              <button type="button" data-lightbox-trigger data-image="./images/exterior_courtyard.jpg" data-title="Courtyard House" data-category="Makeover" data-location="Mallorca, Spain" data-year="2025" data-notes="Restored sandstone courtyard with sleek dark-framed glass sliders, olive canopy, and warm timber decking." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./images/exterior_courtyard.jpg" alt="Courtyard House exterior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">04 · Makeover · 2025</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Courtyard House</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Mallorca, Spain</p>
+                </div>
+              </button>
+
+              <!-- Project Card 5 -->
+              <button type="button" data-lightbox-trigger data-image="./images/customize_day.jpg" data-title="Linen Loft Residence" data-category="Interior" data-location="Copenhagen, Denmark" data-year="2026" data-notes="Sunlit Nordic living volume pairing pale limestone plaster with minimal linen seating and honed travertine." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./images/customize_day.jpg" alt="Linen Loft Residence interior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">05 · Interior · 2026</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Linen Loft Residence</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Copenhagen, Denmark</p>
+                </div>
+              </button>
+
+              <!-- Project Card 6 -->
+              <button type="button" data-lightbox-trigger data-image="./images/customize_sunset.jpg" data-title="Amber Horizon Penthouse" data-category="Interior" data-location="Lisbon, Portugal" data-year="2025" data-notes="Golden-hour interior study capturing low Atlantic sun raking across textured plaster walls and bespoke oak." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./images/customize_sunset.jpg" alt="Amber Horizon Penthouse interior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">06 · Interior · 2025</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Amber Horizon Penthouse</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Lisbon, Portugal</p>
+                </div>
+              </button>
+
+              <!-- Project Card 7 -->
+              <button type="button" data-lightbox-trigger data-image="./images/customize_night.jpg" data-title="Nocturne Gallery Lounge" data-category="Interior" data-location="Milan, Italy" data-year="2026" data-notes="Evening lighting study balancing recessed architectural coves, sculptural floor lamps, and deep twilight views." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./images/customize_night.jpg" alt="Nocturne Gallery Lounge interior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">07 · Interior · 2026</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Nocturne Gallery Lounge</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Milan, Italy</p>
+                </div>
+              </button>
+
+              <!-- Project Card 8 -->
+              <button type="button" data-lightbox-trigger data-image="./file_00000000dc0c8211a44da4cdebbcabb6.png" data-title="Monolith Villa Study" data-category="Exterior" data-location="Oslo, Norway" data-year="2025" data-notes="Minimalist monolithic residence nestled in Nordic pine terrain with crisp architectural massing and soft dusk light." class="project-card group relative overflow-hidden rounded-sm bg-dark-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <img src="./file_00000000dc0c8211a44da4cdebbcabb6.png" alt="Monolith Villa Study exterior architectural render" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0) 35%, rgba(17,19,18,0.68) 65%, rgba(17,19,18,0.94) 100%);"></div>
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">08 · Exterior · 2025</span>
+                  <h3 class="font-headline text-headline-md uppercase text-dark-on-surface" data-design-text-token="headline-md">Monolith Villa Study</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Oslo, Norway</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Scroll Progress Indicator -->
+          <div class="w-full max-w-md mx-auto px-gutter-lg mt-gutter-lg flex items-center gap-gutter-md">
+            <span id="projects-counter" class="font-label text-label-md uppercase tracking-wider text-light-on-surface tabular-nums">01 / 08</span>
+            <div class="flex-1 h-0.5 bg-light-outline-variant overflow-hidden rounded-full">
+              <div id="projects-progress-bar" class="h-full w-full bg-accent" style="transform-origin: left; transform: scaleX(0);"></div>
+            </div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Scroll</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Section 5: Customize (Full-bleed Interactive Interior Configurator) -->
+      <section id="customize" class="relative min-h-[720px] flex flex-col overflow-hidden border-b border-light-outline-variant bg-dark-surface">
+        <!-- Full-bleed Interior Scene + Ambient Wall Tint -->
+        <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+          <img id="customize-image" src="./images/customize_day.jpg" alt="Customizable modern minimalist living room interior" class="w-full h-full object-cover object-center transition-opacity duration-surface-enter ease-surface-enter">
+          <div id="customize-tint" class="absolute inset-0 pointer-events-none transition-colors duration-surface-enter ease-surface-enter" style="mix-blend-mode: multiply; background-color: transparent;"></div>
+          <!-- Directional Shadow Slate scrims for light heading legibility over the full-bleed interior -->
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.88) 0%, rgba(17,19,18,0.46) 28%, rgba(17,19,18,0) 56%);"></div>
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(17,19,18,0.78) 0%, rgba(17,19,18,0.34) 38%, rgba(17,19,18,0) 68%);"></div>
+        </div>
+
+        <!-- Heading Over Top (Hero-style) -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin pt-section lg:pt-section-lg pointer-events-none">
+          <div class="max-w-lg" data-reveal data-delay="80">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface tracking-tight mb-gutter-xs" data-design-text-token="display-lg">
+              CUSTOMIZE
+            </h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose mb-gutter-md" data-design-text-token="body-md">
+              Hover over the controls on the interior scene to switch lighting mood, wall paint tone, and furniture curation.
+            </p>
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-dark-surface/90 border border-dark-outline rounded-sm">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">tune</span>
+              <span id="customize-status" class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Day · Limestone · Minimal Linen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 1: Lighting — Top-Right Quadrant (expands leftward to stay inside frame) -->
+        <div class="absolute top-12 right-6 md:top-16 md:right-14 lg:right-24 z-20">
+          <div class="customize-pill bg-dark-surface/95 border border-dark-outline rounded-sm flex flex-row-reverse items-center p-gutter-xs shadow-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs font-label text-label-md uppercase tracking-wider text-dark-on-surface rounded-sm" aria-label="Lighting options">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="label-md">Lighting</span>
+            </button>
+            <div class="customize-options">
+              <div class="overflow-hidden flex items-center gap-gutter-xs pr-gutter-xs border-r border-dark-outline">
+                <button type="button" data-light-opt="day" data-light-label="Day" class="light-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider bg-dark-primary text-dark-on-primary transition-colors duration-state-change">Day</button>
+                <button type="button" data-light-opt="sunset" data-light-label="Sunset" class="light-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Sunset</button>
+                <button type="button" data-light-opt="night" data-light-label="Night" class="light-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Night</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 2: Furniture — Middle -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <div class="customize-pill bg-dark-surface/95 border border-dark-outline rounded-sm flex items-center p-gutter-xs shadow-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs font-label text-label-md uppercase tracking-wider text-dark-on-surface rounded-sm" aria-label="Furniture curation options">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">chair</span>
+              <span data-design-text-token="label-md">Furniture</span>
+            </button>
+            <div class="customize-options">
+              <div class="overflow-hidden flex items-center gap-gutter-xs pl-gutter-xs border-l border-dark-outline">
+                <button type="button" data-furn-opt="linen" data-furn-label="Minimal Linen" class="furn-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider bg-dark-primary text-dark-on-primary transition-colors duration-state-change">Linen</button>
+                <button type="button" data-furn-opt="walnut" data-furn-label="Warm Walnut" class="furn-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Walnut</button>
+                <button type="button" data-furn-opt="boucle" data-furn-label="Curved Boucle" class="furn-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Boucle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 3: Paint — Bottom-Left Quadrant -->
+        <div class="absolute bottom-12 left-6 md:bottom-16 md:left-14 lg:left-24 z-20">
+          <div class="customize-pill bg-dark-surface/95 border border-dark-outline rounded-sm flex items-center p-gutter-xs shadow-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs font-label text-label-md uppercase tracking-wider text-dark-on-surface rounded-sm" aria-label="Wall paint color options">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">format_paint</span>
+              <span data-design-text-token="label-md">Paint</span>
+            </button>
+            <div class="customize-options">
+              <div class="overflow-hidden flex items-center gap-gutter-xs pl-gutter-xs border-l border-dark-outline pr-gutter-xs">
+                <button type="button" data-paint-tint="transparent" data-paint-label="Limestone" aria-label="Limestone paint" class="paint-opt-btn w-6 h-6 rounded-full border-2 border-dark-primary bg-light-surface transition-transform duration-state-change hover:scale-110"></button>
+                <button type="button" data-paint-tint="rgba(166, 191, 171, 0.30)" data-paint-label="Muted Sage" aria-label="Muted Sage paint" class="paint-opt-btn w-6 h-6 rounded-full border border-dark-outline bg-accent transition-transform duration-state-change hover:scale-110"></button>
+                <button type="button" data-paint-tint="rgba(165, 178, 162, 0.30)" data-paint-label="Sage Plaster" aria-label="Sage Plaster paint" class="paint-opt-btn w-6 h-6 rounded-full border border-dark-outline bg-light-surface-container-high transition-transform duration-state-change hover:scale-110"></button>
+                <button type="button" data-paint-tint="rgba(42, 46, 44, 0.38)" data-paint-label="Shadow Slate" aria-label="Shadow Slate paint" class="paint-opt-btn w-6 h-6 rounded-full border border-dark-outline bg-light-primary transition-transform duration-state-change hover:scale-110"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Contact (Closing Inquiry Band) -->
+      <section id="contact" class="py-section lg:py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Studio Contact Details -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg" data-reveal data-delay="80">
+              <div>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface tracking-tight mb-gutter-sm" data-design-text-token="display-lg">
+                  CONTACT
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  Available for freelance architectural visualization commissions, competition imagery, and residential developments worldwide.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">mail</span>
+                  <div>
+                    <p class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">Direct Inquiry</p>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">studio@archi-vis.com</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">location_on</span>
+                  <div>
+                    <p class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">Studio</p>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Zurich &amp; Remote Worldwide</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Project Inquiry Form -->
+            <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl" data-reveal data-delay="180">
+              <form id="inquiry-form" class="flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+                    <input type="text" required placeholder="Elena Vance" class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0 transition-colors duration-state-change">
+                  </label>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md pointer-events-none">mail</span>
+                      <input type="email" required placeholder="studio@vance-arch.com" inputmode="email" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0 transition-colors duration-state-change">
+                    </div>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Service Scope</span>
+                  <select class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface focus:border-accent focus:ring-0 transition-colors duration-state-change">
+                    <option value="Exterior">Exterior Visualization</option>
+                    <option value="Interior">Interior Visualization</option>
+                    <option value="Makeover">Makeover / Renovation</option>
+                    <option value="Plan">3D Plan &amp; Cutaway</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Project Brief</span>
+                  <textarea rows="3" required placeholder="Share your timeline, architectural drawings status, and target deliverables." class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0 transition-colors duration-state-change"></textarea>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span data-design-text-token="label-lg">Send Inquiry</span>
+                  </button>
+
+                  <p id="form-status" class="hidden font-body text-body-sm text-accent" role="status" data-design-text-token="body-sm">
+                    Inquiry received. We will respond within 24 hours.
+                  </p>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 ARCHI-VIS Architectural Visualization. All rights reserved.</p>
+        <a href="#home" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Back to Top</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Project Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-dark-surface/90 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+      <div class="md:col-span-7 bg-light-surface-container aspect-[3/4] md:aspect-auto md:max-h-[600px] overflow-hidden">
+        <img id="lightbox-img" src alt class="w-full h-full object-cover">
+      </div>
+      <div class="md:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <div class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div>
+              <p id="lightbox-category" class="font-label text-label-md uppercase tracking-wider text-accent mb-gutter-xs" data-design-text-token="label-md"></p>
+              <h3 id="lightbox-title" class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md"></h3>
+            </div>
+            <!-- COMPONENT: button-icon -->
+            <button id="lightbox-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 border border-light-outline-variant text-light-on-surface rounded-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="lightbox-meta" class="font-label text-label-md text-light-on-surface-variant mb-gutter-md" data-design-text-token="label-md"></p>
+          <p id="lightbox-notes" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant">
+          <a href="#contact" id="lightbox-inquire" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-lg">Inquire About Similar Work</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="4df42b231a26229e===../../images/customize_sunset_linen.jpg|||b277f01024451bf9===../../images/customize_night_linen.jpg">
+    (function () {
+      // 1. Staggered Scroll-Triggered Reveal Observer
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.getAttribute('data-delay') || '0';
+            entry.target.style.animationDelay = delay + 'ms';
+            entry.target.classList.add('animate-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+      revealEls.forEach((el) => observer.observe(el));
+
+      // 1b. Pin Base Layer (Hero + Quote) when Quote's bottom reaches window bottom
+      const baseLayerEl = document.getElementById('base-layer');
+      const updateBaseLayerStickyTop = () => {
+        if (!baseLayerEl) return;
+        baseLayerEl.style.top = (window.innerHeight - baseLayerEl.offsetHeight) + 'px';
+      };
+      updateBaseLayerStickyTop();
+      window.addEventListener('resize', updateBaseLayerStickyTop, { passive: true });
+
+      const servicesSec = document.getElementById('services');
+      const servicesAccordion = document.querySelector('.services-accordion');
+
+      // Disable Services hover while scrolling; enable only on actual pointer movement
+      if (servicesAccordion) {
+        let lastMouseX = null;
+        let lastMouseY = null;
+        window.addEventListener('scroll', () => {
+          servicesAccordion.classList.remove('allow-hover');
+        }, { passive: true });
+        servicesAccordion.addEventListener('mousemove', (e) => {
+          if (lastMouseX === null || e.clientX !== lastMouseX || e.clientY !== lastMouseY) {
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            servicesAccordion.classList.add('allow-hover');
+          }
+        }, { passive: true });
+      }
+
+      let isProgrammaticNavScroll = false;
+
+      if (servicesSec) {
+        let isServicesAnimating = false;
+        let servicesRevealDone = false;
+        let isQuoteWriting = false;
+        let quoteWriteStarted = false;
+        let navScrollTimer = null;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Prevent Services auto-snap/locks from hijacking explicit anchor/nav link clicks
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const targetId = anchor.getAttribute('href').slice(1);
+            if (!targetId) return;
+            isProgrammaticNavScroll = true;
+            isQuoteWriting = false;
+            isServicesAnimating = false;
+            clearTimeout(navScrollTimer);
+            navScrollTimer = setTimeout(() => {
+              isProgrammaticNavScroll = false;
+            }, 2600);
+
+            if (targetId === 'projects') {
+              const runway = document.getElementById('projects-runway');
+              if (runway) {
+                e.preventDefault();
+                servicesRevealDone = true;
+                servicesSec.classList.add('services-revealed');
+                const y = Math.round(runway.getBoundingClientRect().top + window.scrollY);
+                window.scrollTo({ top: y, behavior: 'smooth' });
+              }
+            } else if (targetId === 'home') {
+              e.preventDefault();
+              servicesRevealDone = false;
+              servicesSec.classList.remove('services-revealed');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (['services', 'exterior', 'interior', 'customize', 'contact'].includes(targetId)) {
+              servicesRevealDone = true;
+              servicesSec.classList.add('services-revealed');
+            }
+          });
+        });
+
+        // Quote word-by-word writing + signature animation, gating Services pop-up until complete
+        const quoteSecEl = document.getElementById('quote');
+        const quoteTextEl = document.getElementById('quote-text');
+        if (quoteTextEl && !reducedMotion) {
+          const words = quoteTextEl.textContent.trim().split(/\s+/);
+          quoteTextEl.innerHTML = words
+            .map((w, i) => `<span class="quote-word" style="--w-idx: ${i}">${w}</span>`)
+            .join(' ');
+        }
+        if (quoteSecEl) {
+          if (reducedMotion) {
+            quoteSecEl.classList.add('quote-writing');
+          } else {
+            const quoteWriteObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && !quoteWriteStarted) {
+                  quoteWriteStarted = true;
+                  isQuoteWriting = true;
+                  quoteSecEl.classList.add('quote-writing');
+                  setTimeout(() => {
+                    isQuoteWriting = false;
+                  }, 2300);
+                  quoteWriteObserver.unobserve(quoteSecEl);
+                }
+              });
+            }, { threshold: 0.35 });
+            quoteWriteObserver.observe(quoteSecEl);
+          }
+        }
+
+        const triggerServicesReveal = () => {
+          if (servicesRevealDone || isQuoteWriting) return;
+          servicesRevealDone = true;
+          servicesSec.classList.add('services-revealed');
+          if (!reducedMotion) {
+            isServicesAnimating = true;
+            setTimeout(() => {
+              isServicesAnimating = false;
+            }, 1850);
+          }
+        };
+
+        const reverseServicesReveal = () => {
+          if (!servicesRevealDone) return;
+          servicesRevealDone = false;
+          servicesSec.classList.remove('services-revealed');
+          if (!reducedMotion) {
+            isServicesAnimating = true;
+            setTimeout(() => {
+              isServicesAnimating = false;
+            }, 1100);
+          }
+        };
+
+        const servicesObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              triggerServicesReveal();
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
+              reverseServicesReveal();
+            }
+          });
+        }, { threshold: 0.12 });
+        servicesObserver.observe(servicesSec);
+
+        // Lock scrolling while Quote writing or the 4 stripes reveal/retract animation is running
+        const scrollKeys = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End']);
+        window.addEventListener('touchmove', (e) => {
+          if (isServicesAnimating || isQuoteWriting) e.preventDefault();
+        }, { passive: false });
+        window.addEventListener('keydown', (e) => {
+          if ((isServicesAnimating || isQuoteWriting) && scrollKeys.has(e.key)) e.preventDefault();
+        });
+
+        // Auto-snap Services to top on downward scroll, and reverse-animate back to Quote on upward scroll
+        if (baseLayerEl) {
+          let isSnappingToServices = false;
+          let lastScrollY = window.scrollY;
+
+          const snapToServices = () => {
+            if (isSnappingToServices || isQuoteWriting) return;
+            isSnappingToServices = true;
+            triggerServicesReveal();
+            const servicesTopY = baseLayerEl.offsetHeight;
+            window.scrollTo({ top: servicesTopY, behavior: 'smooth' });
+            setTimeout(() => {
+              isSnappingToServices = false;
+            }, 900);
+          };
+
+          const snapBackToQuote = () => {
+            if (isSnappingToServices) return;
+            isSnappingToServices = true;
+            reverseServicesReveal();
+            const basePinY = Math.max(0, baseLayerEl.offsetHeight - window.innerHeight);
+            window.scrollTo({ top: basePinY, behavior: 'smooth' });
+            setTimeout(() => {
+              isSnappingToServices = false;
+            }, 900);
+          };
+
+          window.addEventListener('wheel', (e) => {
+            if (isServicesAnimating || isSnappingToServices || (isQuoteWriting && e.deltaY > 0)) {
+              e.preventDefault();
+              return;
+            }
+            const basePinY = Math.max(0, baseLayerEl.offsetHeight - window.innerHeight);
+            const servicesTopY = baseLayerEl.offsetHeight;
+            if (e.deltaY > 0 && window.scrollY >= basePinY - 8 && window.scrollY < servicesTopY - 24) {
+              e.preventDefault();
+              snapToServices();
+            } else if (e.deltaY < 0 && window.scrollY <= servicesTopY + 12 && window.scrollY > basePinY + 8) {
+              e.preventDefault();
+              snapBackToQuote();
+            }
+          }, { passive: false });
+
+          window.addEventListener('scroll', () => {
+            const currentY = window.scrollY;
+            const scrollingDown = currentY > lastScrollY;
+            const scrollingUp = currentY < lastScrollY;
+            lastScrollY = currentY;
+            if (isProgrammaticNavScroll || isSnappingToServices || isServicesAnimating || isQuoteWriting) return;
+            const basePinY = Math.max(0, baseLayerEl.offsetHeight - window.innerHeight);
+            const servicesTopY = baseLayerEl.offsetHeight;
+            if (scrollingDown && currentY >= basePinY + 12 && currentY < servicesTopY - 24) {
+              snapToServices();
+            } else if (scrollingUp && currentY < servicesTopY - 24 && currentY >= basePinY - 8 && servicesRevealDone) {
+              snapBackToQuote();
+            }
+          }, { passive: true });
+        }
+      }
+
+      // 1c. Projects Sticky Horizontal Scroll (First/Last Headroom + 1/4 Linear Speed for 8 Projects)
+      const projectsRunway = document.getElementById('projects-runway');
+      const projectsTrack = document.getElementById('projects-track');
+      const projectsProgressBar = document.getElementById('projects-progress-bar');
+      const projectsCounter = document.getElementById('projects-counter');
+      if (projectsRunway && projectsTrack) {
+        const leadBuffer = 360;
+        const tailBuffer = 360;
+        const scrollFactor = 4;
+        let maxTranslate = 0;
+
+        const updateProjectsBounds = () => {
+          maxTranslate = Math.max(0, projectsTrack.scrollWidth - window.innerWidth);
+          projectsRunway.style.height = (window.innerHeight + leadBuffer + maxTranslate * scrollFactor + tailBuffer) + 'px';
+        };
+
+        const applyProjectsVisuals = (x) => {
+          projectsTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+          const p = maxTranslate > 0 ? Math.min(1, Math.max(0, -x / maxTranslate)) : 0;
+          if (projectsProgressBar) {
+            projectsProgressBar.style.transform = `scaleX(${p})`;
+          }
+          if (projectsCounter) {
+            const idx = Math.min(8, Math.max(1, Math.round(p * 7) + 1));
+            projectsCounter.textContent = `0${idx} / 08`;
+          }
+        };
+
+        const updateProjectsScroll = () => {
+          const rect = projectsRunway.getBoundingClientRect();
+          const scrolled = Math.max(0, -rect.top);
+          const horizontalScrolled = Math.min(maxTranslate, Math.max(0, (scrolled - leadBuffer) / scrollFactor));
+          applyProjectsVisuals(-horizontalScrolled);
+        };
+
+        let projectsRafPending = false;
+        updateProjectsBounds();
+        updateProjectsScroll();
+        window.addEventListener('resize', () => {
+          updateProjectsBounds();
+          updateProjectsScroll();
+        }, { passive: true });
+        window.addEventListener('scroll', () => {
+          if (!projectsRafPending) {
+            projectsRafPending = true;
+            requestAnimationFrame(() => {
+              updateProjectsScroll();
+              projectsRafPending = false;
+            });
+          }
+        }, { passive: true });
+      }
+
+      // 2. Scroll-Spy for Active Solid Nav Highlighter & Dark/Light Contrast Adaptation
+      const sections = ['home', 'quote', 'services', 'exterior', 'interior', 'projects', 'customize', 'contact'];
+      const darkSections = new Set(['home', 'exterior', 'interior', 'customize']);
+      const navLinks = document.querySelectorAll('.nav-link');
+      const brandWordmark = document.getElementById('brand-wordmark');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      let currentActiveNav = 'home';
+
+      const setActiveNav = (sectionId) => {
+        const isDarkBg = darkSections.has(sectionId);
+        if (['home', 'services', 'projects', 'customize', 'contact'].includes(sectionId)) {
+          currentActiveNav = sectionId;
+        } else if (sectionId === 'exterior' || sectionId === 'interior') {
+          currentActiveNav = 'services';
+        }
+
+        if (brandWordmark) {
+          brandWordmark.classList.toggle('text-dark-on-surface', isDarkBg);
+          brandWordmark.classList.toggle('text-light-on-surface', !isDarkBg);
+        }
+        if (menuBtn) {
+          menuBtn.classList.toggle('text-dark-on-surface', isDarkBg);
+          menuBtn.classList.toggle('border-dark-outline', isDarkBg);
+          menuBtn.classList.toggle('text-light-on-surface', !isDarkBg);
+          menuBtn.classList.toggle('border-light-outline-variant', !isDarkBg);
+        }
+
+        navLinks.forEach((link) => {
+          const isTarget = link.getAttribute('data-nav-link') === currentActiveNav;
+          link.classList.remove(
+            'bg-light-primary', 'text-light-on-primary', 'border-light-primary',
+            'bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary',
+            'border-transparent', 'text-light-on-surface', 'text-dark-on-surface'
+          );
+          if (isTarget) {
+            if (isDarkBg) {
+              link.classList.add('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+            } else {
+              link.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            }
+          } else {
+            link.classList.add('border-transparent', isDarkBg ? 'text-dark-on-surface' : 'text-light-on-surface');
+          }
+        });
+      };
+
+      const updateNavFromScroll = () => {
+        const probeY = 28;
+        let matchedId = 'home';
+        for (let i = sections.length - 1; i >= 0; i--) {
+          const id = sections[i];
+          const sec = document.getElementById(id);
+          if (!sec) continue;
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            matchedId = id;
+            break;
+          }
+        }
+        setActiveNav(matchedId);
+      };
+
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            updateNavFromScroll();
+            scrollTicking = false;
+          });
+        }
+      }, { passive: true });
+      updateNavFromScroll();
+
+      // 3. Mobile Navigation Drawer
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 4. Interactive Lightbox Modal for Exterior & Interior Cards
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const modalTitle = document.getElementById('lightbox-title');
+      const modalCategory = document.getElementById('lightbox-category');
+      const modalMeta = document.getElementById('lightbox-meta');
+      const modalNotes = document.getElementById('lightbox-notes');
+      const closeBtn = document.getElementById('lightbox-close');
+      const inquireBtn = document.getElementById('lightbox-inquire');
+
+      const closeModal = () => {
+        modal.classList.add('hidden');
+      };
+
+      document.querySelectorAll('[data-lightbox-trigger]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const cardImg = card.querySelector('img');
+          modalImg.src = cardImg ? cardImg.src : card.getAttribute('data-image');
+          modalImg.alt = card.getAttribute('data-title');
+          modalTitle.textContent = card.getAttribute('data-title');
+          modalCategory.textContent = card.getAttribute('data-category');
+          modalMeta.textContent = card.getAttribute('data-location') + ' — ' + card.getAttribute('data-year');
+          modalNotes.textContent = card.getAttribute('data-notes');
+          modal.classList.remove('hidden');
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (inquireBtn) inquireBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // 5. Contact Form Submission Feedback
+      const form = document.getElementById('inquiry-form');
+      const status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          status.classList.remove('hidden');
+          form.reset();
+        });
+      }
+
+      // 6. Interactive Customize Section (Lighting, Paint, Furniture)
+      const customizeImg = document.getElementById('customize-image');
+      const customizeTint = document.getElementById('customize-tint');
+      const customizeStatus = document.getElementById('customize-status');
+      const lightBtns = document.querySelectorAll('.light-opt-btn');
+      const paintBtns = document.querySelectorAll('.paint-opt-btn');
+      const furnBtns = document.querySelectorAll('.furn-opt-btn');
+
+      if (customizeImg && customizeTint && customizeStatus) {
+        const custState = {
+          light: 'day',
+          lightLabel: 'Day',
+          paintLabel: 'Limestone',
+          furn: 'linen',
+          furnLabel: 'Minimal Linen',
+        };
+
+        const updateCustomizeStatus = () => {
+          customizeStatus.textContent = `${custState.lightLabel} · ${custState.paintLabel} · ${custState.furnLabel}`;
+        };
+
+        const swapCustomizeImage = (src) => {
+          customizeImg.style.opacity = '0.35';
+          setTimeout(() => {
+            customizeImg.src = src;
+            customizeImg.style.opacity = '1';
+          }, 140);
+        };
+
+        const setActiveButton = (buttons, activeAttr, activeVal) => {
+          buttons.forEach((btn) => {
+            const isMatch = btn.getAttribute(activeAttr) === activeVal;
+            if (isMatch) {
+              btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+              btn.classList.remove('text-dark-on-surface', 'hover:bg-accent', 'hover:text-dark-on-secondary');
+            } else {
+              btn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+              btn.classList.add('text-dark-on-surface', 'hover:bg-accent', 'hover:text-dark-on-secondary');
+            }
+          });
+        };
+
+        const dayImageSrc = customizeImg.src;
+
+        const resolveImageSrc = () => {
+          if (custState.light === 'sunset') return './images/customize_sunset.jpg';
+          if (custState.light === 'night') return './images/customize_night.jpg';
+          return dayImageSrc;
+        };
+
+        lightBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            custState.light = btn.getAttribute('data-light-opt');
+            custState.lightLabel = btn.getAttribute('data-light-label');
+            setActiveButton(lightBtns, 'data-light-opt', custState.light);
+            swapCustomizeImage(resolveImageSrc());
+            updateCustomizeStatus();
+          });
+        });
+
+        paintBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tint = btn.getAttribute('data-paint-tint');
+            custState.paintLabel = btn.getAttribute('data-paint-label');
+            customizeTint.style.backgroundColor = tint;
+            paintBtns.forEach((b) => {
+              if (b === btn) {
+                b.classList.remove('border', 'border-dark-outline');
+                b.classList.add('border-2', 'border-dark-primary');
+              } else {
+                b.classList.remove('border-2', 'border-dark-primary');
+                b.classList.add('border', 'border-dark-outline');
+              }
+            });
+            updateCustomizeStatus();
+          });
+        });
+
+        furnBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            custState.furn = btn.getAttribute('data-furn-opt');
+            custState.furnLabel = btn.getAttribute('data-furn-label');
+            custState.light = 'day';
+            custState.lightLabel = 'Day';
+            setActiveButton(furnBtns, 'data-furn-opt', custState.furn);
+            setActiveButton(lightBtns, 'data-light-opt', 'day');
+            swapCustomizeImage(resolveImageSrc());
+            updateCustomizeStatus();
+          });
+        });
+      }
+
+      // 7. Signature Ink-Reveal Replay on Hover
+      const quoteSec = document.getElementById('quote');
+      const sigBlock = document.getElementById('signature-block');
+      if (quoteSec && sigBlock) {
+        const replaySignature = () => {
+          sigBlock.classList.remove('signature-animate');
+          void sigBlock.offsetWidth;
+          sigBlock.classList.add('signature-animate');
+        };
+        quoteSec.addEventListener('mouseenter', replaySignature);
+      }
+      // 8. Sky Loading Screen Dismissal & Post-Loader Hero Entrance
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counterEls = document.querySelectorAll('[data-count-target]');
+      if (!prefersReducedMotion) {
+        counterEls.forEach((el) => {
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          el.textContent = '0' + suffix;
+        });
+      }
+
+      const startHeroEntrance = () => {
+        requestAnimationFrame(() => {
+          document.body.classList.remove('hero-pending');
+        });
+        if (prefersReducedMotion) return;
+
+        counterEls.forEach((el) => {
+          const target = parseInt(el.getAttribute('data-count-target'), 10) || 0;
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          const delay = parseInt(el.getAttribute('data-count-delay'), 10) || 850;
+          const duration = 1900;
+
+          setTimeout(() => {
+            const animStart = performance.now();
+            const tick = (now) => {
+              const progress = Math.min(1, (now - animStart) / duration);
+              const eased = 1 - Math.pow(1 - progress, 4);
+              const current = Math.round(target * eased);
+              el.textContent = current + suffix;
+              if (progress < 1) {
+                requestAnimationFrame(tick);
+              } else {
+                el.textContent = target + suffix;
+              }
+            };
+            requestAnimationFrame(tick);
+          }, delay);
+        });
+      };
+
+      const pageLoader = document.getElementById('page-loader');
+      if (pageLoader) {
+        const minDurationMs = 1500;
+        const startTime = performance.now();
+        let dismissed = false;
+
+        const dismissLoader = () => {
+          if (dismissed) return;
+          dismissed = true;
+          const elapsed = performance.now() - startTime;
+          const wait = Math.max(0, minDurationMs - elapsed);
+          setTimeout(() => {
+            pageLoader.classList.add('is-fading', 'opacity-0', 'pointer-events-none');
+            startHeroEntrance();
+            setTimeout(() => {
+              pageLoader.classList.add('hidden');
+            }, 1000);
+          }, wait);
+        };
+
+        if (document.readyState === 'complete') {
+          dismissLoader();
+        } else {
+          window.addEventListener('load', dismissLoader, { once: true });
+          setTimeout(dismissLoader, 3500);
+        }
+      } else {
+        startHeroEntrance();
+      }
+    })();
+  </script>
+
+
+</body></html>

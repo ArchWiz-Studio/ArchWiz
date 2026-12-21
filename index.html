@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArchWiz — Architectural Visualization Studio</title>
+  <meta name="description" content="ArchWiz translates architectural blueprints into light-accurate 3D exterior, interior, makeover, and floorplan imagery.">
+  <link rel="icon" type="image/png" sizes="50x50" href="./icon.png?v=2">
+  <link rel="shortcut icon" type="image/png" href="./icon.png?v=2">
+  <link rel="apple-touch-icon" href="./icon.png?v=2">
+  <meta property="og:title" content="ArchWiz — Architectural Visualization Studio">
+  <meta property="og:description" content="ArchWiz translates architectural blueprints into light-accurate 3D exterior, interior, makeover, and floorplan imagery.">
+  <meta property="og:image" content="./icon.png?v=2">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="./icon.png?v=2">
+  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" href="./css/components.css?v=2">
+  <link rel="stylesheet" href="./css/mobile.css?v=2">
+  <script src="./js/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>document.documentElement.classList.add('anim-ready');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('scroll-locked');}if('scrollRestoration'in history)history.scrollRestoration='manual';window.scrollTo(0,0);</script>
+</head>
+<body class="hero-pending bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-light-on-secondary overflow-x-hidden">
+
+  <!-- Editorial Stone Loading Screen (Graphite-inspired rapid architectural sequence + expand-to-hero) -->
+  <div id="page-loader" role="status" aria-live="polite" aria-label="Loading ArchWiz studio">
+    <div class="loader-frame">
+      <img src="./images/exterior_pavilion.jpg" alt="" class="loader-slide is-active">
+      <img src="./images/customize_day.jpg" alt="" class="loader-slide">
+      <img src="./images/exterior_courtyard.jpg" alt="" class="loader-slide">
+      <img src="./images/interior_atrium.jpg" alt="" class="loader-slide">
+      <img src="./images/customize_sunset.jpg" alt="" class="loader-slide">
+      <img src="./hero.png" alt="" class="loader-slide">
+    </div>
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (transparent floating, fixed, no box) -->
+    <header class="fixed top-0 left-0 right-0 z-40">
+      <div class="w-full px-gutter-lg h-14 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand Logo & Wordmark -->
+        <a href="#home" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+          <div class="overflow-visible flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:scale-105" style="width: 28px; height: 28px;">
+            <img id="brand-logo" src="./logo.png" alt="ArchWiz logo" class="w-full h-full object-contain">
+          </div>
+          <img id="brand-wordmark" src="./Name.png" alt="ArchWiz" class="h-5 w-auto object-contain" style="height: 20px; width: auto;">
+        </a>
+
+        <!-- Right: 5 Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xs relative">
+          <span id="nav-highlighter" aria-hidden="true"></span>
+          <a href="#home" data-nav-link="home" class="nav-link px-gutter-sm py-1 text-dark-on-primary border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="#services" data-nav-link="services" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Services</span>
+          </a>
+          <a href="#projects" data-nav-link="projects" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="#pricing" data-nav-link="pricing" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Pricing</span>
+          </a>
+          <a href="#customize" data-nav-link="customize" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Customize</span>
+          </a>
+          <a href="#contact" data-nav-link="contact" class="nav-link px-gutter-sm py-1 border border-transparent rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-accent hover:border-accent hover:text-light-on-secondary">
+            <span data-design-text-token="label-md">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 border border-dark-outline rounded-sm text-dark-on-surface hover:border-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="md:hidden" aria-hidden="true">
+        <div class="mobile-menu-inner border-t border-light-outline-variant bg-light-surface">
+          <nav class="flex flex-col gap-gutter-xs" aria-label="Mobile Navigation">
+            <a href="#home" data-mobile-nav-link="home" class="mobile-nav-link is-active font-label text-label-md uppercase tracking-wider">Home</a>
+            <a href="#services" data-mobile-nav-link="services" class="mobile-nav-link font-label text-label-md uppercase tracking-wider">Services</a>
+            <a href="#projects" data-mobile-nav-link="projects" class="mobile-nav-link font-label text-label-md uppercase tracking-wider">Projects</a>
+            <a href="#pricing" data-mobile-nav-link="pricing" class="mobile-nav-link font-label text-label-md uppercase tracking-wider">Pricing</a>
+            <a href="#customize" data-mobile-nav-link="customize" class="mobile-nav-link font-label text-label-md uppercase tracking-wider">Customize</a>
+            <a href="#contact" data-mobile-nav-link="contact" class="mobile-nav-link font-label text-label-md uppercase tracking-wider">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Unified Base Layer (Hero + Quote) + Rising Services Layer -->
+      <div class="quote-services-layer-stack">
+      <div id="base-layer">
+
+      <!-- Section 1: Hero & Studio Metrics (Full-bleed architectural visualization image) -->
+      <section id="home" class="relative min-h-[100dvh] md:h-[100dvh] md:min-h-[620px] flex items-stretch overflow-hidden border-b border-light-outline-variant pt-14 bg-dark-surface">
+        <!-- Background Architectural Render -->
+        <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+          <img src="./hero.png" alt="Modern cantilevered limestone and glass villa beside a reflecting pool" class="w-full h-full object-cover object-center hero-bg-animate">
+          <!-- Directional Shadow Slate scrims for crisp light text legibility while keeping the hero render vivid -->
+          <div class="hero-scrim absolute inset-0" style="background: linear-gradient(90deg, rgba(17,19,18,0.90) 0%, rgba(17,19,18,0.68) 34%, rgba(17,19,18,0.14) 62%, rgba(17,19,18,0) 100%);"></div>
+          <div class="hero-scrim absolute inset-x-0 top-0 h-24" style="background: linear-gradient(180deg, rgba(17,19,18,0.62) 0%, rgba(17,19,18,0) 100%);"></div>
+          <div class="hero-scrim absolute inset-x-0 bottom-0 h-56" style="background: linear-gradient(0deg, rgba(17,19,18,0.94) 0%, rgba(17,19,18,0.78) 55%, rgba(17,19,18,0) 100%);"></div>
+        </div>
+
+        <div class="z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-xl lg:py-section flex flex-col justify-between gap-gutter-xl">
+          <!-- Left Column: Headline, Subheading (no bg), 3-line Intro -->
+          <div class="max-w-lg pt-gutter-sm md:pt-gutter-md">
+            <h1 data-hero-enter data-hero-delay="1" class="font-display text-[56px] leading-[1.02] md:text-[128px] md:leading-[0.96] text-dark-on-surface tracking-tight mb-gutter-xs" data-design-text-token="display-xl">
+              ArchWiz
+            </h1>
+
+            <p data-hero-enter data-hero-delay="2" class="font-title text-title-lg text-dark-on-surface tracking-wide mb-gutter-xs" data-design-text-token="title-lg">
+              Visualization Studio
+            </p>
+
+            <p data-hero-enter data-hero-delay="3" class="font-body text-body-sm md:text-[14px] md:leading-[22px] text-dark-on-surface-variant max-w-md text-pretty" data-design-text-token="body-sm">
+              We translate architectural blueprints into light-accurate 3D imagery. Every material, shadow, and reflection is crafted so clients can step inside unbuilt spaces with clarity and conviction.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md" style="margin-top: 10px;">
+              <!-- COMPONENT: button-with-icon -->
+              <a id="hero-start-btn" href="#pricing" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" data-pressed="false" class="arrow-fill-btn arrow-fill-btn--dark-surface group is-sphere-hidden">
+                <span class="afb-label">Start a Project</span>
+                <span class="afb-fill-bg" aria-hidden="true"></span>
+                <span class="afb-fill-text" aria-hidden="true"><span>Start a Project</span></span>
+                <span class="afb-circle" aria-hidden="true">
+                  <svg class="afb-arrow afb-arrow-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <svg class="afb-arrow afb-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Row: Social Links + 3 Boxless Studio Metric Blocks -->
+          <div class="w-full flex flex-col items-end gap-gutter-md">
+            <div class="hero-social-dock">
+              <div data-hero-enter data-hero-delay="4" class="hero-social-list" aria-label="Social Links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="ArchWiz on Instagram" class="hero-social-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </a>
+                <a href="https://wa.me" target="_blank" rel="noopener noreferrer" aria-label="ArchWiz on WhatsApp" class="hero-social-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="ArchWiz on LinkedIn" class="hero-social-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect x="2" y="9" width="4" height="12"/>
+                    <circle cx="4" cy="4" r="2"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl w-full lg:w-auto">
+              <div data-hero-enter data-hero-delay="5" class="min-w-[160px]">
+                <h2 data-count-target="140" data-count-suffix="+" data-count-delay="850" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">140+</h2>
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Works Delivered</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Residential &amp; commercial</p>
+              </div>
+
+              <div data-hero-enter data-hero-delay="6" class="min-w-[160px]">
+                <h2 data-count-target="38" data-count-suffix="" data-count-delay="1020" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">38</h2>
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Global Clients</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Architects &amp; developers</p>
+              </div>
+
+              <div data-hero-enter data-hero-delay="7" class="min-w-[160px]">
+                <h2 data-count-target="8" data-count-suffix=" YRS" data-count-delay="1190" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">8 YRS</h2>
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Studio Craft</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Precision 3D visualization</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1.5: Editorial Quote & Animated Handwritten Signature -->
+      <section id="quote" class="py-section lg:py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <blockquote id="quote-text" class="font-title text-title-lg md:text-headline-md text-light-on-surface text-balance leading-relaxed max-w-3xl" data-design-text-token="headline-md">
+            Make sure your vision looks exactly as you imagined—before construction even begins
+          </blockquote>
+
+          <div id="signature-block" class="group flex flex-col items-center gap-gutter-xs cursor-default" title="Shyam — Principal Visualization Artist">
+            <img src="./images/sign.png" alt="Shyam handwritten signature" class="signature-text" style="height: 96px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+            <span class="signature-role font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">
+              Principal Visualization Artist
+            </span>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- Section 2: Services (4 Equal-Height Full-Window Stripes) -->
+      <section id="services" class="border-b border-light-outline-variant overflow-hidden">
+        <div class="w-full">
+          <div class="services-accordion relative grid grid-cols-1 md:grid-cols-4">
+
+            <!-- Pillar 1: Exterior -->
+            <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/exterior_pavilion.jpg" alt="Exterior architectural visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">Daylight &amp; Dusk</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Photorealistic facades, landscape integration, and natural daylighting for residential and commercial architecture.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  EXTERIOR
+                </h3>
+              </div>
+            </a>
+
+            <!-- Pillar 2: Interior -->
+            <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/customize_day.jpg" alt="Interior architectural visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">Atmosphere</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Tactile stone, warm timber, bespoke furnishings, and quiet afternoon shadow play across living volumes.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  INTERIOR
+                </h3>
+              </div>
+            </a>
+
+            <!-- Pillar 3: Makeover (Same vertical height as Exterior & Interior) -->
+            <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 border-b md:border-b-0 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/exterior_courtyard.jpg" alt="Architectural makeover visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">Renovation</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Before-and-after architectural transformations visualizing facade upgrades, extensions, and material renewals.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  MAKEOVER
+                </h3>
+              </div>
+            </a>
+
+            <!-- Pillar 4: Plan (Same vertical height as Exterior & Interior) -->
+            <a href="#contact" class="service-pillar group relative min-h-[240px] md:min-h-[100dvh] bg-light-surface-container-low border-t border-light-outline flex flex-col justify-between px-gutter-lg pb-gutter-lg pt-20 overflow-hidden">
+              <div class="service-bg absolute inset-0 z-0 pointer-events-none">
+                <img src="./images/interior_atrium.jpg" alt="3D architectural plan visualization preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,19,18,0) 42%, rgba(17,19,18,0.58) 74%, rgba(17,19,18,0.92) 100%), linear-gradient(90deg, rgba(17,19,18,0) 48%, rgba(17,19,18,0.55) 82%, rgba(17,19,18,0.84) 100%);"></div>
+              </div>
+              <div class="service-meta relative z-10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-md">3D Floorplans</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-all duration-state-change" aria-hidden="true">north_east</span>
+              </div>
+              <div class="relative z-10 mt-auto pt-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <p class="service-hover-copy font-body text-body-sm text-light-on-surface-variant md:text-dark-on-surface max-w-xs" data-design-text-token="body-sm">Axonometric 3D floorplans and spatial cutaways engineered for immediate layout and circulation clarity.</p>
+                <h3 class="vertical-pillar-text font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface transition-colors duration-state-change" data-design-text-token="headline-lg">
+                  PLAN
+                </h3>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- Section 4.5: Projects (Horizontal Scroll 3-Project Showcase + Show More) -->
+      <div id="projects-runway" class="relative">
+        <section id="projects" class="border-b border-light-outline-variant" aria-label="Selected Architectural Projects Showcase">
+          <div id="projects-track">
+            <!-- Project 1 -->
+            <article class="projects-panel" data-lightbox-trigger data-image="./hero.png" data-title="Cliffside Residence" data-category="Exterior" data-location="Big Sur, California" data-year="2025" data-notes="Cantilevered board-formed concrete volumes anchored into coastal granite, rendered at golden hour with Pacific mist.">
+              <img src="./hero.png" alt="Cliffside Residence exterior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+              <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.52) 0%, rgba(17,19,18,0.28) 34%, rgba(17,19,18,0.12) 64%, rgba(17,19,18,0.62) 100%);"></div>
+              <div class="projects-hairline-band px-gutter-lg md:px-page-margin">
+                <div class="projects-hairline"></div>
+                <div class="projects-meta-row">
+                  <span class="font-body text-body-md text-dark-on-surface tabular-nums">1/3</span>
+                  <h2 class="font-title text-title-lg md:text-headline-md text-dark-on-surface text-center tracking-wide">Cliffside Residence</h2>
+                  <div class="flex justify-end">
+                    <button type="button" class="inline-flex items-center gap-gutter-sm font-body text-body-md text-dark-on-surface hover:text-accent transition-colors duration-state-change">
+                      <span>See Works</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 z-20 px-gutter-lg md:px-page-margin pb-gutter-xl pointer-events-none">
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface-variant" data-design-text-token="label-md">Exterior · Big Sur, California · 2025</p>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="projects-panel" data-lightbox-trigger data-image="./images/interior_atrium.jpg" data-title="Timber Atrium Villa" data-category="Interior" data-location="Zurich, Switzerland" data-year="2026" data-notes="Double-height larch timber atrium with clerestory daylighting, travertine plinths, and quiet afternoon shadow play.">
+              <img src="./images/interior_atrium.jpg" alt="Timber Atrium Villa interior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+              <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.52) 0%, rgba(17,19,18,0.28) 34%, rgba(17,19,18,0.12) 64%, rgba(17,19,18,0.62) 100%);"></div>
+              <div class="projects-hairline-band px-gutter-lg md:px-page-margin">
+                <div class="projects-hairline"></div>
+                <div class="projects-meta-row">
+                  <span class="font-body text-body-md text-dark-on-surface tabular-nums">2/3</span>
+                  <h2 class="font-title text-title-lg md:text-headline-md text-dark-on-surface text-center tracking-wide">Timber Atrium Villa</h2>
+                  <div class="flex justify-end">
+                    <button type="button" class="inline-flex items-center gap-gutter-sm font-body text-body-md text-dark-on-surface hover:text-accent transition-colors duration-state-change">
+                      <span>See Works</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 z-20 px-gutter-lg md:px-page-margin pb-gutter-xl pointer-events-none">
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface-variant" data-design-text-token="label-md">Interior · Zurich, Switzerland · 2026</p>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="projects-panel" data-lightbox-trigger data-image="./images/exterior_pavilion.jpg" data-title="Limestone Pavilion" data-category="Exterior" data-location="Kyoto, Japan" data-year="2025" data-notes="Honed limestone colonnade and reflecting water court framed by mature maples in soft overcast twilight.">
+              <img src="./images/exterior_pavilion.jpg" alt="Limestone Pavilion exterior architectural render" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+              <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.52) 0%, rgba(17,19,18,0.28) 34%, rgba(17,19,18,0.12) 64%, rgba(17,19,18,0.62) 100%);"></div>
+              <div class="projects-hairline-band px-gutter-lg md:px-page-margin">
+                <div class="projects-hairline"></div>
+                <div class="projects-meta-row">
+                  <span class="font-body text-body-md text-dark-on-surface tabular-nums">3/3</span>
+                  <h2 class="font-title text-title-lg md:text-headline-md text-dark-on-surface text-center tracking-wide">Limestone Pavilion</h2>
+                  <div class="flex justify-end">
+                    <button type="button" class="inline-flex items-center gap-gutter-sm font-body text-body-md text-dark-on-surface hover:text-accent transition-colors duration-state-change">
+                      <span>See Works</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 z-20 px-gutter-lg md:px-page-margin pb-gutter-xl pointer-events-none">
+                <p class="font-label text-label-md uppercase tracking-wider text-dark-on-surface-variant" data-design-text-token="label-md">Exterior · Kyoto, Japan · 2025</p>
+              </div>
+            </article>
+
+            <!-- Ending Panel: Show More -->
+            <div class="projects-panel projects-panel--more px-gutter-lg md:px-page-margin">
+              <div class="flex flex-col items-start gap-gutter-lg max-w-md">
+                <span class="font-label text-label-md uppercase tracking-widest text-accent" data-design-text-token="label-md">Archive · Selected Works</span>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface tracking-tight" data-design-text-token="display-lg">
+                  SHOW MORE
+                </h2>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Explore additional residential, hospitality, and interior commissions upon request.
+                </p>
+                <a href="#contact" class="arrow-fill-btn arrow-fill-btn--dark-surface group">
+                  <span class="afb-label">Request Full Portfolio</span>
+                  <span class="afb-fill-bg" aria-hidden="true"></span>
+                  <span class="afb-fill-text" aria-hidden="true"><span>Request Full Portfolio</span></span>
+                  <span class="afb-circle" aria-hidden="true">
+                    <svg class="afb-arrow afb-arrow-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <svg class="afb-arrow afb-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Section 4.75: Pricing Packages -->
+      <section id="pricing" class="flex flex-col justify-center bg-light-surface border-b border-light-outline-variant">
+        <div class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="mb-gutter-lg">
+            <h2 data-reveal data-delay="40" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface tracking-tight mb-gutter-xs" data-design-text-token="display-lg">
+              PRICING
+            </h2>
+            <p data-reveal data-delay="130" class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Transparent visualization packages tailored for single-angle previews, multi-view design studies, and full property showcases.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Single View -->
+            <article class="pricing-card" data-reveal data-delay="210">
+              <div>
+                <h3 class="pricing-title font-headline text-headline-md uppercase mb-gutter-sm" data-design-text-token="headline-md">Single<br>View</h3>
+                <p class="pricing-muted font-body text-body-sm mb-gutter-lg" data-design-text-token="body-sm">
+                  Best for checking one main angle or sharing a quick preview.
+                </p>
+
+                <ul class="pricing-list">
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>1 Final Image (crisp, high-detail view ready for sharing or printing)</span>
+                  </li>
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>No revisions included (finalized directly from your plans and notes)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="pricing-price-row">
+                  <div class="flex items-baseline gap-gutter-sm">
+                    <span class="pricing-amount tabular-nums">₹3,000</span>
+                    <span class="pricing-unit pricing-muted font-body text-body-sm">/ project</span>
+                  </div>
+                  <span class="pricing-meta pricing-muted font-label text-label-sm uppercase tracking-wider">1 Final Image</span>
+                </div>
+                <a href="#contact" data-pricing-plan="Single View (₹3,000)" class="pricing-cta">
+                  Choose Single View
+                </a>
+                <p class="pricing-muted font-body text-body-sm text-center mt-gutter-sm">
+                  Ready in about 2–3 days
+                </p>
+              </div>
+            </article>
+
+            <!-- Multi-Angle Pack -->
+            <article class="pricing-card" data-reveal data-delay="320">
+              <div>
+                <h3 class="pricing-title font-headline text-headline-md uppercase mb-gutter-sm" data-design-text-token="headline-md">Multi-Angle<br>Pack</h3>
+                <div class="mb-gutter-sm">
+                  <span class="pricing-badge">Most Popular</span>
+                </div>
+                <p class="pricing-muted font-body text-body-sm mb-gutter-lg" data-design-text-token="body-sm">
+                  Best for homeowners and designers who want several views and room to adjust details.
+                </p>
+
+                <ul class="pricing-list">
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>3 Final Images (different sides or rooms of your project)</span>
+                  </li>
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>1 round of changes included (adjust paint, tiles, lighting, or camera angle)</span>
+                  </li>
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Extra changes: ₹500 per round</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="pricing-price-row">
+                  <div class="flex items-baseline gap-gutter-sm">
+                    <span class="pricing-amount tabular-nums">₹5,000</span>
+                    <span class="pricing-unit pricing-muted font-body text-body-sm">/ project</span>
+                  </div>
+                  <span class="pricing-meta pricing-muted font-label text-label-sm uppercase tracking-wider">3 Images · 1 Rev</span>
+                </div>
+                <a href="#contact" data-pricing-plan="Multi-Angle Pack (₹5,000)" class="pricing-cta">
+                  Choose Multi-Angle
+                </a>
+                <p class="pricing-muted font-body text-body-sm text-center mt-gutter-sm">
+                  Ready in about 4–5 days
+                </p>
+              </div>
+            </article>
+
+            <!-- Full Showcase -->
+            <article class="pricing-card" data-reveal data-delay="430">
+              <div>
+                <h3 class="pricing-title font-headline text-headline-md uppercase mb-gutter-sm" data-design-text-token="headline-md">Full<br>Showcase</h3>
+                <p class="pricing-muted font-body text-body-sm mb-gutter-lg" data-design-text-token="body-sm">
+                  Best for presentations, approvals, and marketing your property.
+                </p>
+
+                <ul class="pricing-list">
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>5 Final Images (full coverage inside and out)</span>
+                  </li>
+                  <li>
+                    <svg class="pricing-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>1-Minute Video Tour (smooth moving walk around your property)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="pricing-price-row">
+                  <div class="flex items-baseline gap-gutter-sm">
+                    <span class="pricing-amount tabular-nums">₹10,000</span>
+                    <span class="pricing-unit pricing-muted font-body text-body-sm">/ project</span>
+                  </div>
+                  <span class="pricing-meta pricing-muted font-label text-label-sm uppercase tracking-wider">5 Images + Video</span>
+                </div>
+                <a href="#contact" data-pricing-plan="Full Showcase (₹10,000)" class="pricing-cta">
+                  Book Full Showcase
+                </a>
+                <p class="pricing-muted font-body text-body-sm text-center mt-gutter-sm">
+                  Ready in about 7–10 days
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Customize (Full-bleed Interactive Interior Configurator) -->
+      <section id="customize" class="relative min-h-[100dvh] flex flex-col overflow-hidden border-b border-light-outline-variant bg-dark-surface">
+        <!-- Full-bleed Interior Scene + Ambient Wall Tint -->
+        <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+          <img id="customize-image" src="./images/customize_day.jpg" alt="Customizable modern minimalist living room interior" class="w-full h-full object-cover object-center transition-opacity duration-surface-enter ease-surface-enter">
+          <div id="customize-tint" class="absolute inset-0 pointer-events-none transition-colors duration-surface-enter ease-surface-enter" style="mix-blend-mode: multiply; background-color: transparent;"></div>
+          <!-- Directional Shadow Slate scrims for light heading legibility over the full-bleed interior -->
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,19,18,0.88) 0%, rgba(17,19,18,0.46) 28%, rgba(17,19,18,0) 56%);"></div>
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(17,19,18,0.78) 0%, rgba(17,19,18,0.34) 38%, rgba(17,19,18,0) 68%);"></div>
+        </div>
+
+        <!-- Heading Over Top (Hero-style) -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin pt-section lg:pt-section-lg pointer-events-none">
+          <div class="max-w-lg" data-reveal data-delay="80">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface tracking-tight mb-gutter-xs" data-design-text-token="display-lg">
+              CUSTOMIZE
+            </h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose mb-gutter-md" data-design-text-token="body-md">
+              Hover over the controls on the interior scene to switch lighting mood, wall paint tone, and furniture curation.
+            </p>
+            <div id="customize-status-badge" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-dark-surface/90 border border-dark-outline rounded-sm">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">tune</span>
+              <span id="customize-status" class="font-label text-label-md uppercase tracking-wider text-dark-on-surface" data-design-text-token="label-md">Day · Limestone · Minimal Linen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 1: Lighting — Top-Right Quadrant (expands leftward to stay inside frame) -->
+        <div class="absolute top-12 right-6 md:top-16 md:right-14 lg:right-24 z-20">
+          <div class="customize-pill bg-dark-surface/95 border border-dark-outline rounded-sm flex flex-row-reverse items-center p-gutter-xs shadow-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs font-label text-label-md uppercase tracking-wider text-dark-on-surface rounded-sm" aria-label="Lighting options">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="label-md">Lighting</span>
+            </button>
+            <div class="customize-options">
+              <div class="overflow-hidden flex items-center gap-gutter-xs pr-gutter-xs border-r border-dark-outline">
+                <button type="button" data-light-opt="day" data-light-label="Day" class="light-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider bg-dark-primary text-dark-on-primary transition-colors duration-state-change">Day</button>
+                <button type="button" data-light-opt="sunset" data-light-label="Sunset" class="light-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Sunset</button>
+                <button type="button" data-light-opt="night" data-light-label="Night" class="light-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Night</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 2: Furniture — Middle -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <div class="customize-pill bg-dark-surface/95 border border-dark-outline rounded-sm flex items-center p-gutter-xs shadow-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs font-label text-label-md uppercase tracking-wider text-dark-on-surface rounded-sm" aria-label="Furniture curation options">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">chair</span>
+              <span data-design-text-token="label-md">Furniture</span>
+            </button>
+            <div class="customize-options">
+              <div class="overflow-hidden flex items-center gap-gutter-xs pl-gutter-xs border-l border-dark-outline">
+                <button type="button" data-furn-opt="linen" data-furn-label="Minimal Linen" class="furn-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider bg-dark-primary text-dark-on-primary transition-colors duration-state-change">Linen</button>
+                <button type="button" data-furn-opt="walnut" data-furn-label="Warm Walnut" class="furn-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Walnut</button>
+                <button type="button" data-furn-opt="boucle" data-furn-label="Curved Boucle" class="furn-opt-btn px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase tracking-wider text-dark-on-surface hover:bg-accent hover:text-dark-on-secondary transition-colors duration-state-change">Boucle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 3: Paint — Bottom-Left Quadrant -->
+        <div class="absolute bottom-12 left-6 md:bottom-16 md:left-14 lg:left-24 z-20">
+          <div class="customize-pill bg-dark-surface/95 border border-dark-outline rounded-sm flex items-center p-gutter-xs shadow-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs font-label text-label-md uppercase tracking-wider text-dark-on-surface rounded-sm" aria-label="Wall paint color options">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">format_paint</span>
+              <span data-design-text-token="label-md">Paint</span>
+            </button>
+            <div class="customize-options">
+              <div class="overflow-hidden flex items-center gap-gutter-xs pl-gutter-xs border-l border-dark-outline pr-gutter-xs">
+                <button type="button" data-paint-tint="transparent" data-paint-label="Limestone" aria-label="Limestone paint" class="paint-opt-btn w-6 h-6 rounded-full border-2 border-dark-primary bg-light-surface transition-transform duration-state-change hover:scale-110"></button>
+                <button type="button" data-paint-tint="rgba(166, 191, 171, 0.30)" data-paint-label="Muted Sage" aria-label="Muted Sage paint" class="paint-opt-btn w-6 h-6 rounded-full border border-dark-outline bg-accent transition-transform duration-state-change hover:scale-110"></button>
+                <button type="button" data-paint-tint="rgba(165, 178, 162, 0.30)" data-paint-label="Sage Plaster" aria-label="Sage Plaster paint" class="paint-opt-btn w-6 h-6 rounded-full border border-dark-outline bg-light-surface-container-high transition-transform duration-state-change hover:scale-110"></button>
+                <button type="button" data-paint-tint="rgba(42, 46, 44, 0.38)" data-paint-label="Shadow Slate" aria-label="Shadow Slate paint" class="paint-opt-btn w-6 h-6 rounded-full border border-dark-outline bg-light-primary transition-transform duration-state-change hover:scale-110"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Contact (Closing Inquiry Band, Full Window Height) -->
+      <section id="contact" class="min-h-[100dvh] flex flex-col justify-center py-section lg:py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Studio Contact Details -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg" data-reveal data-delay="80">
+              <div>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface tracking-tight mb-gutter-sm" data-design-text-token="display-lg">
+                  CONTACT
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  Available for freelance architectural visualization commissions, competition imagery, and residential developments worldwide.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">mail</span>
+                  <div>
+                    <p class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">Direct Inquiry</p>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">studio@archwiz.com</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">location_on</span>
+                  <div>
+                    <p class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-md">Studio</p>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Zurich &amp; Remote Worldwide</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Project Inquiry Form -->
+            <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl" data-reveal data-delay="180">
+              <form id="inquiry-form" class="flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+                    <input id="inquiry-name" type="text" required placeholder="Elena Vance" class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0 transition-colors duration-state-change">
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Service Scope</span>
+                    <select class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface focus:border-accent focus:ring-0 transition-colors duration-state-change">
+                      <option value="Exterior">Exterior Visualization</option>
+                      <option value="Interior">Interior Visualization</option>
+                      <option value="Makeover">Makeover / Renovation</option>
+                      <option value="Plan">3D Plan &amp; Cutaway</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs w-full">
+                    <label for="inquiry-phone" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</label>
+                    <div class="phone-input-group">
+                      <div class="phone-country-wrap">
+                        <span id="phone-country-flag" class="phone-country-flag" aria-hidden="true">
+                          <svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#FF9933"/><rect y="6.67" width="30" height="6.67" fill="#FFFFFF"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+                        </span>
+                        <span id="phone-country-dial" class="phone-country-dial">+91</span>
+                        <span class="material-symbols-outlined text-light-on-surface-variant" style="font-size: 16px;" aria-hidden="true">expand_more</span>
+                        <select id="inquiry-country-code" aria-label="Country code">
+                          <option value="IN|+91" selected>India (+91)</option>
+                          <option value="US|+1">United States (+1)</option>
+                          <option value="GB|+44">United Kingdom (+44)</option>
+                          <option value="AE|+971">United Arab Emirates (+971)</option>
+                          <option value="CH|+41">Switzerland (+41)</option>
+                          <option value="DE|+49">Germany (+49)</option>
+                          <option value="FR|+33">France (+33)</option>
+                          <option value="AU|+61">Australia (+61)</option>
+                          <option value="SG|+65">Singapore (+65)</option>
+                          <option value="JP|+81">Japan (+81)</option>
+                          <option value="CA|+1">Canada (+1)</option>
+                        </select>
+                      </div>
+                      <input id="inquiry-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" class="font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                    </div>
+                  </div>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md pointer-events-none">mail</span>
+                      <input id="inquiry-email" type="email" inputmode="email" autocomplete="email" placeholder="studio@vance-arch.com" style="padding-left: 2.75rem;" class="w-full pr-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0 transition-colors duration-state-change">
+                    </div>
+                  </label>
+                </div>
+
+                <p id="contact-rule-hint" class="font-body text-body-sm text-light-on-surface-variant" style="margin-top: -8px;" data-design-text-token="body-sm">
+                  Please provide either a phone number or an email address.
+                </p>
+
+                <label class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Project Brief</span>
+                  <textarea rows="3" required placeholder="Share your timeline, architectural drawings status, and target deliverables." class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0 transition-colors duration-state-change"></textarea>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" data-pressed="false" class="arrow-fill-btn arrow-fill-btn--light-surface group">
+                    <span class="afb-label">Send Inquiry</span>
+                    <span class="afb-fill-bg" aria-hidden="true"></span>
+                    <span class="afb-fill-text" aria-hidden="true"><span>Send Inquiry</span></span>
+                    <span class="afb-circle" aria-hidden="true">
+                      <svg class="afb-arrow afb-arrow-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                      <svg class="afb-arrow afb-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                  </button>
+
+                  <p id="form-status" class="hidden font-body text-body-sm text-accent" role="status" data-design-text-token="body-sm">
+                    Inquiry received. We will respond within 24 hours.
+                  </p>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Client Reviews -->
+      <section id="reviews" class="py-section lg:py-section-lg bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="mb-gutter-lg text-left" data-reveal data-delay="60">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface tracking-tight" data-design-text-token="display-lg">
+              CLIENT REVIEWS
+            </h2>
+          </div>
+
+          <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+            <article class="review-card is-highlighted" data-review-card="0" data-reveal data-delay="100">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                </div>
+                <span class="font-label text-label-sm text-light-outline tabular-nums">(001)</span>
+              </div>
+
+              <div class="mt-auto pt-gutter-lg">
+                <p class="review-quote font-body text-body-md text-light-on-surface text-pretty mb-gutter-lg">
+                  “Every stone joint, shadow line, and twilight reflection matched our construction drawings. Our board approved the coastal pavilion on the first presentation.”
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="review-avatar" aria-hidden="true">EV</span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md font-semibold text-light-on-surface">Elena Vance</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Principal, Vance Architecture — Big Sur</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card" data-review-card="1" data-reveal data-delay="180">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                </div>
+                <span class="font-label text-label-sm text-light-outline tabular-nums">(002)</span>
+              </div>
+
+              <div class="mt-auto pt-gutter-lg">
+                <p class="review-quote font-body text-body-md text-light-on-surface text-pretty mb-gutter-lg">
+                  “Their daylight calibration inside our timber atrium gave stakeholders immediate clarity on spatial scale before a single beam was milled.”
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="review-avatar" aria-hidden="true">LM</span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md font-semibold text-light-on-surface">Lukas Meier</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Partner, Meier &amp; Söhne — Zurich</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card" data-review-card="2" data-reveal data-delay="260">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                </div>
+                <span class="font-label text-label-sm text-light-outline tabular-nums">(003)</span>
+              </div>
+
+              <div class="mt-auto pt-gutter-lg">
+                <p class="review-quote font-body text-body-md text-light-on-surface text-pretty mb-gutter-lg">
+                  “Fast turnaround from Rhino massing to final 4K stills. The material accuracy elevated our competition submission.”
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="review-avatar" aria-hidden="true">KT</span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md font-semibold text-light-on-surface">Kenji Takahashi</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Design Director, Koto Atelier — Kyoto</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom Trust Bar & Review Switcher -->
+          <div class="mt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md" data-reveal data-delay="320">
+            <div class="review-trust-bar">
+              <span class="font-headline text-label-md uppercase tracking-wider text-light-on-surface">{ ARCHWIZ }</span>
+              <div class="review-stack-avatars" aria-hidden="true">
+                <span class="review-stack-avatar">EV</span>
+                <span class="review-stack-avatar">LM</span>
+                <span class="review-stack-avatar">KT</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <div class="review-stars" aria-label="5 out of 5 average rating">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Trusted by studios worldwide</span>
+              </div>
+              <button type="button" id="open-review-modal" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm uppercase tracking-wider text-light-on-surface hover:bg-accent hover:border-accent transition-colors duration-state-change">
+                <span>Leave a Review</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-gutter-sm">
+              <button type="button" id="review-prev-btn" class="review-nav-btn" aria-label="Previous review">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </button>
+              <button type="button" id="review-next-btn" class="review-nav-btn review-nav-btn--accent" aria-label="Next review">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 ArchWiz Architectural Visualization. All rights reserved.</p>
+        <a href="#home" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-wider text-light-on-surface hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Back to Top</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Project Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-dark-surface/90 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-sm max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+      <div class="md:col-span-7 bg-light-surface-container aspect-[3/4] md:aspect-auto md:max-h-[600px] overflow-hidden">
+        <img id="lightbox-img" src alt class="w-full h-full object-cover">
+      </div>
+      <div class="md:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <div class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div>
+              <p id="lightbox-category" class="font-label text-label-md uppercase tracking-wider text-accent mb-gutter-xs" data-design-text-token="label-md"></p>
+              <h3 id="lightbox-title" class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md"></h3>
+            </div>
+            <!-- COMPONENT: button-icon -->
+            <button id="lightbox-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 border border-light-outline-variant text-light-on-surface rounded-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="lightbox-meta" class="font-label text-label-md text-light-on-surface-variant mb-gutter-md" data-design-text-token="label-md"></p>
+          <p id="lightbox-notes" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant">
+          <a href="#contact" id="lightbox-inquire" data-pressed="false" class="arrow-fill-btn arrow-fill-btn--light-surface group">
+            <span class="afb-label">Inquire About Similar Work</span>
+            <span class="afb-fill-bg" aria-hidden="true"></span>
+            <span class="afb-fill-text" aria-hidden="true"><span>Inquire About Similar Work</span></span>
+            <span class="afb-circle" aria-hidden="true">
+              <svg class="afb-arrow afb-arrow-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg class="afb-arrow afb-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Client Review Popup Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 bg-dark-surface/90 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-lg max-w-lg w-full p-gutter-lg md:p-gutter-xl" style="max-height: calc(100dvh - 32px); overflow-y: auto;">
+      <div class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-accent">Client Feedback</span>
+          <h3 id="review-modal-title" class="font-headline text-headline-md uppercase text-light-on-surface mt-1">Leave a Review</h3>
+        </div>
+        <button id="review-modal-close" type="button" aria-label="Close review modal" class="inline-flex items-center justify-center w-9 h-9 border border-light-outline-variant text-light-on-surface rounded-sm transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="review-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Rating</span>
+          <div id="review-star-picker" class="flex items-center gap-gutter-xs" role="radiogroup" aria-label="Star rating">
+            <button type="button" data-star-val="1" class="review-star-pick is-filled" aria-label="1 star">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+            </button>
+            <button type="button" data-star-val="2" class="review-star-pick is-filled" aria-label="2 stars">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+            </button>
+            <button type="button" data-star-val="3" class="review-star-pick is-filled" aria-label="3 stars">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+            </button>
+            <button type="button" data-star-val="4" class="review-star-pick is-filled" aria-label="4 stars">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+            </button>
+            <button type="button" data-star-val="5" class="review-star-pick is-filled" aria-label="5 stars">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface">Email</span>
+          <input id="review-email-input" type="email" required placeholder="elena.vance@studio.com" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0">
+        </label>
+
+        <div id="review-author-preview" class="flex items-center gap-gutter-sm p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm">
+          <div class="review-avatar-wrap">
+            <span id="review-preview-initials" class="review-avatar" aria-hidden="true">AV</span>
+            <img id="review-preview-img" src="" alt="" class="hidden">
+          </div>
+          <div class="min-w-0">
+            <p id="review-preview-name" class="font-body text-body-sm font-semibold text-light-on-surface">Name from email</p>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface">Work Name</span>
+          <input id="review-work-input" type="text" required placeholder="Cliffside Residence — Exterior" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface">Review Description</span>
+          <textarea id="review-desc-input" rows="3" required placeholder="Share your experience with our visualization work..." class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-accent focus:ring-0"></textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="review-cancel-btn" class="px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-sm uppercase tracking-wider text-light-on-surface hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider hover:bg-accent hover:text-light-on-secondary transition-colors duration-state-change">Publish Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="./js/scroll-engine.js"></script>
+  <script defer src="./js/lightbox.js"></script>
+  <script defer src="./js/contact.js"></script>
+  <script defer src="./js/reviews.js"></script>
+  <script defer src="./js/customize.js"></script>
+  <script defer src="./js/loader-hero.js"></script>
+</body></html>
