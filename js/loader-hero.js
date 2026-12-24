@@ -45,7 +45,14 @@
 
   const loadImageUrl = (url) => new Promise((resolve) => {
     const img = new Image();
-    img.onload = () => resolve();
+    img.decoding = 'async';
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {}).finally(resolve);
+      } else {
+        resolve();
+      }
+    };
     img.onerror = () => resolve();
     img.src = url;
   });
@@ -70,7 +77,13 @@
           resolve();
           return;
         }
-        el.onload = () => resolve();
+        el.onload = () => {
+          if (typeof el.decode === 'function') {
+            el.decode().catch(() => {}).finally(resolve);
+          } else {
+            resolve();
+          }
+        };
         el.onerror = () => resolve();
         el.src = targetSrc;
         el.removeAttribute('data-src');

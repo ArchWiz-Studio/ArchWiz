@@ -11,13 +11,16 @@
   <meta property="og:image" content="./icon.png?v=2">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="./icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="./hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/loader/slide_1.webp" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css?v=15">
-  <link rel="stylesheet" href="./css/components.css?v=2">
-  <link rel="stylesheet" href="./css/mobile.css?v=2">
-  <script src="./js/tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./css/components.css?v=3">
+  <link rel="stylesheet" href="./css/mobile.css?v=3">
+  <script defer src="./js/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=arrow_back,arrow_forward,arrow_upward,chair,close,expand_more,format_paint,location_on,mail,menu,north_east,tune,wb_sunny&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('anim-ready');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('scroll-locked');}if('scrollRestoration'in history)history.scrollRestoration='manual';window.scrollTo(0,0);</script>
 </head>
 <body class="hero-pending bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-light-on-secondary overflow-x-hidden">
@@ -25,12 +28,12 @@
   <!-- Editorial Stone Loading Screen (Graphite-inspired rapid architectural sequence + expand-to-hero) -->
   <div id="page-loader" role="status" aria-live="polite" aria-label="Loading ArchWiz studio">
     <div class="loader-frame">
-      <img src="./images/loader/slide_1.jpg" alt="" class="loader-slide is-active">
-      <img src="./images/loader/slide_2.jpg" alt="" class="loader-slide">
-      <img src="./images/loader/slide_3.jpg" alt="" class="loader-slide">
-      <img src="./images/loader/slide_4.jpg" alt="" class="loader-slide">
-      <img src="./images/loader/slide_5.jpg" alt="" class="loader-slide">
-      <img src="./hero.webp" alt="" class="loader-slide">
+      <img src="./images/loader/slide_1.webp" decoding="async" fetchpriority="high" alt="" class="loader-slide is-active">
+      <img src="./images/loader/slide_2.webp" decoding="async" alt="" class="loader-slide">
+      <img src="./images/loader/slide_3.webp" decoding="async" alt="" class="loader-slide">
+      <img src="./images/loader/slide_4.webp" decoding="async" alt="" class="loader-slide">
+      <img src="./images/loader/slide_5.webp" decoding="async" alt="" class="loader-slide">
+      <img src="./hero.webp" decoding="async" alt="" class="loader-slide">
     </div>
   </div>
 
@@ -42,9 +45,9 @@
         <!-- Left: Brand Logo & Wordmark -->
         <a href="#home" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
           <div class="overflow-visible flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:scale-105" style="width: 28px; height: 28px;">
-            <img id="brand-logo" src="./logo.png" alt="ArchWiz logo" class="w-full h-full object-contain">
+            <img id="brand-logo" src="./logo.png" decoding="async" alt="ArchWiz logo" class="w-full h-full object-contain">
           </div>
-          <img id="brand-wordmark" src="./Name.png" alt="ArchWiz" class="h-5 w-auto object-contain" style="height: 20px; width: auto;">
+          <img id="brand-wordmark" src="./Name.png" decoding="async" alt="ArchWiz" class="h-5 w-auto object-contain" style="height: 20px; width: auto;">
         </a>
 
         <!-- Right: 5 Navigation Links -->
@@ -101,7 +104,7 @@
       <section id="home" class="relative min-h-[100dvh] md:h-[100dvh] md:min-h-[620px] flex items-stretch overflow-hidden border-b border-light-outline-variant pt-14 bg-dark-surface">
         <!-- Background Architectural Render -->
         <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
-          <img id="hero-bg-image" src="./hero.webp" fetchpriority="high" decoding="async" alt="Modern cantilevered limestone and glass villa beside a reflecting pool" class="w-full h-full object-cover object-center hero-bg-animate">
+          <img id="hero-bg-image" src="./hero.webp" fetchpriority="high" decoding="sync" alt="Modern cantilevered limestone and glass villa beside a reflecting pool" class="w-full h-full object-cover object-center hero-bg-animate">
           <!-- Directional Shadow Slate scrims for crisp light text legibility while keeping the hero render vivid -->
           <div class="hero-scrim absolute inset-0" style="background: linear-gradient(90deg, rgba(17,19,18,0.90) 0%, rgba(17,19,18,0.68) 34%, rgba(17,19,18,0.14) 62%, rgba(17,19,18,0) 100%);"></div>
           <div class="hero-scrim absolute inset-x-0 top-0 h-24" style="background: linear-gradient(180deg, rgba(17,19,18,0.62) 0%, rgba(17,19,18,0) 100%);"></div>

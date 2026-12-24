@@ -28,6 +28,7 @@ html.anim-ready [data-reveal] {
 html.anim-ready [data-reveal].animate-in {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 [data-line-draw] {
@@ -422,7 +423,6 @@ body {
   transition:
     opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 /* Reverse retract stagger when scrolling back up */
 #services:not(.services-revealed) .service-pillar:nth-of-type(4) { transition-delay: 0ms; }

@@ -328,43 +328,72 @@
         !el.closest('#projects-runway') &&
         !el.closest(boxSelector)
       ));
+  const navExitedState = new Uint8Array(navExitTargets.length);
+  const boxExitedState = new Uint8Array(navExitBoxes.length);
+  for (let i = 0; i < navExitTargets.length; i++) navExitTargets[i].classList.add('nav-exit-target');
+  for (let i = 0; i < navExitBoxes.length; i++) navExitBoxes[i].classList.add('nav-exit-target');
+  const nextTargetStates = new Uint8Array(navExitTargets.length);
+  const nextBoxStates = new Uint8Array(navExitBoxes.length);
+
   let navTextExitArmed = false;
 
   const updateNavTextExit = () => {
     if (reducedMotion || !navTextExitArmed) return;
     const isMobile = window.innerWidth < 768;
+    const scrollY = window.scrollY;
+
+    // Pass 1: Batched DOM reads ONLY (prevents forced synchronous reflow during scroll)
     const navBottom = headerEl ? Math.round(headerEl.getBoundingClientRect().bottom) : 64;
     const exitLine = isMobile ? navBottom - 16 : navBottom;
+
     for (let i = 0; i < navExitTargets.length; i++) {
       const el = navExitTargets[i];
-      if (!el.classList.contains('nav-exit-target')) {
-        el.classList.add('nav-exit-target');
-      }
-      const isExited = el.classList.contains('is-nav-exited');
-      if (window.scrollY <= 2 || (isMobile && (el.tagName === 'H1' || el.tagName === 'H2' || el.classList.contains('service-meta')))) {
-        if (isExited) el.classList.remove('is-nav-exited');
+      const wasExited = navExitedState[i] === 1;
+      if (scrollY <= 2 || (isMobile && (el.tagName === 'H1' || el.tagName === 'H2' || el.classList.contains('service-meta')))) {
+        nextTargetStates[i] = 0;
         continue;
       }
-      const naturalTop = el.getBoundingClientRect().top + (isExited ? 20 : 0);
-      if (!isExited && naturalTop <= exitLine) {
-        el.classList.add('is-nav-exited');
-      } else if (isExited && naturalTop > exitLine + 4) {
-        el.classList.remove('is-nav-exited');
+      const naturalTop = el.getBoundingClientRect().top + (wasExited ? 20 : 0);
+      if (!wasExited && naturalTop <= exitLine) {
+        nextTargetStates[i] = 1;
+      } else if (wasExited && naturalTop > exitLine + 4) {
+        nextTargetStates[i] = 0;
+      } else {
+        nextTargetStates[i] = wasExited ? 1 : 0;
+      }
+    }
+
+    for (let i = 0; i < navExitBoxes.length; i++) {
+      const wasExited = boxExitedState[i] === 1;
+      if (scrollY <= 2) {
+        nextBoxStates[i] = 0;
+        continue;
+      }
+      const rect = navExitBoxes[i].getBoundingClientRect();
+      const naturalTop = rect.top + (wasExited ? 20 : 0);
+      const twoThirdsY = naturalTop + rect.height * (2 / 3);
+      if (!wasExited && twoThirdsY <= navBottom) {
+        nextBoxStates[i] = 1;
+      } else if (wasExited && twoThirdsY > navBottom + 4) {
+        nextBoxStates[i] = 0;
+      } else {
+        nextBoxStates[i] = wasExited ? 1 : 0;
+      }
+    }
+
+    // Pass 2: Batched DOM writes ONLY for elements whose state changed
+    for (let i = 0; i < navExitTargets.length; i++) {
+      const next = nextTargetStates[i];
+      if (next !== navExitedState[i]) {
+        navExitedState[i] = next;
+        navExitTargets[i].classList.toggle('is-nav-exited', next === 1);
       }
     }
     for (let i = 0; i < navExitBoxes.length; i++) {
-      const box = navExitBoxes[i];
-      if (!box.classList.contains('nav-exit-target')) {
-        box.classList.add('nav-exit-target');
-      }
-      const isExited = box.classList.contains('is-nav-exited');
-      const rect = box.getBoundingClientRect();
-      const naturalTop = rect.top + (isExited ? 20 : 0);
-      const twoThirdsY = naturalTop + rect.height * (2 / 3);
-      if (!isExited && twoThirdsY <= navBottom) {
-        box.classList.add('is-nav-exited');
-      } else if (isExited && twoThirdsY > navBottom + 4) {
-        box.classList.remove('is-nav-exited');
+      const next = nextBoxStates[i];
+      if (next !== boxExitedState[i]) {
+        boxExitedState[i] = next;
+        navExitBoxes[i].classList.toggle('is-nav-exited', next === 1);
       }
     }
   };
